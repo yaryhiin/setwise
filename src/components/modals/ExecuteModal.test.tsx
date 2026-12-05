@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from "vitest";
 
 import ExecuteModal from "./ExecuteModal";
 
-import { renderWithProviders } from "../test/render";
+import { renderWithProviders } from "../../test/render";
 
 describe("ExecuteModal", () => {
   it("renders title, text and buttons correctly", () => {
@@ -16,7 +16,7 @@ describe("ExecuteModal", () => {
         text="Message"
         onClose={onClose}
         btnText="Execute"
-        onDelete={onDelete}
+        onConfirm={onDelete}
       />,
     );
 
@@ -38,7 +38,7 @@ describe("ExecuteModal", () => {
         text="Message"
         onClose={onClose}
         btnText="Execute"
-        onDelete={onDelete}
+        onConfirm={onDelete}
       />,
     );
 
@@ -58,7 +58,7 @@ describe("ExecuteModal", () => {
         text="Message"
         onClose={onClose}
         btnText="Execute"
-        onDelete={onDelete}
+        onConfirm={onDelete}
       />,
     );
 

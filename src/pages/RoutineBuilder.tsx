@@ -18,9 +18,9 @@ import type { ExerciseCategory, ExerciseDB } from "../types/exercise";
 import type { RoutineErrors } from "../types/errors";
 
 import LoadingScreen from "../components/LoadingScreen";
-import ExecuteModal from "../components/ExecuteModal";
-import ChooseExerciseModal from "../components/ChooseExerciseModal";
-import InfoModal from "../components/InfoModal";
+import ExecuteModal from "../components/modals/ExecuteModal";
+import ChooseExerciseModal from "../components/modals/ChooseExerciseModal";
+import InfoModal from "../components/modals/InfoModal";
 
 import {
   getRoutineDetails,
@@ -32,7 +32,7 @@ import { setPersistedJSON, getPersistedJSON } from "../utils/storage";
 
 import { useOutsideClick } from "../hooks/useOutsideClick";
 import { useAsyncAction } from "../hooks/useAsyncAction";
-import TargetsModal from "../components/TargetsModal";
+import TargetsModal from "../components/modals/TargetsModal";
 
 const EXERCISES_KEY = "exercises";
 const ROUTINE_DRAFT_KEY = "routineDraft";
@@ -151,10 +151,15 @@ const RoutineBuilder = () => {
       setErrors(newErrors);
       return;
     }
+
     const success = await run("saving", async () => {
       await createRoutine({
         p_name: routineDraft.name,
-        exercises: routineDraft.exercises,
+        exercises: routineDraft.exercises.map((exercise) => ({
+          ...exercise,
+          min_reps: exercise.min_reps === 0 ? null : exercise.min_reps,
+          max_reps: exercise.max_reps === 0 ? null : exercise.max_reps,
+        })),
       });
     });
     if (success) {
@@ -178,7 +183,11 @@ const RoutineBuilder = () => {
       await updateRoutine({
         p_routine_id: routineId,
         p_name: routineDraft.name,
-        exercises: routineDraft.exercises,
+        exercises: routineDraft.exercises.map((exercise) => ({
+          ...exercise,
+          min_reps: exercise.min_reps === 0 ? null : exercise.min_reps,
+          max_reps: exercise.max_reps === 0 ? null : exercise.max_reps,
+        })),
       });
     });
     if (success) {
@@ -419,7 +428,7 @@ const RoutineBuilder = () => {
                   }}
                 >
                   {exercise.max_reps || exercise.sets
-                    ? `${exercise.sets} ${t("targetsModal.sets").toLowerCase()} × ${exercise.min_reps}-${exercise.max_reps} ${t("workout.reps").toLowerCase()}`
+                    ? `${exercise.sets} ${t("targetsModal.sets").toLowerCase()} ${exercise.max_reps ? `× ${exercise.min_reps}-${exercise.max_reps} ${t("workout.reps").toLowerCase()}` : ""}`
                     : t("common.setTargets")}
                 </p>
               </div>
@@ -465,7 +474,7 @@ const RoutineBuilder = () => {
             setChosenExerciseId("");
             setShowDeleteModal(false);
           }}
-          onDelete={deleteExercise}
+          onConfirm={deleteExercise}
         />
       )}
       {showChooseExerciseModal && exercises && (
@@ -490,7 +499,7 @@ const RoutineBuilder = () => {
           text={t("modal.back")}
           btnText={t("common.exit")}
           onClose={() => setShowBackModal(false)}
-          onDelete={() => {
+          onConfirm={() => {
             setShowBackModal(false);
             localStorage.removeItem(ROUTINE_DRAFT_KEY);
             navigate("/routines");

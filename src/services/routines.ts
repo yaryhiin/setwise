@@ -1,6 +1,9 @@
 import { supabase } from "../supabase";
 import { getCurrentUserId } from "./auth";
-import type { RoutineDetails, SelectedRoutineExercise } from "../types/routine";
+import type {
+  RoutineDetails,
+  SelectedRoutineExercise
+} from "../types/routine";
 
 export async function getRoutines() {
   const { data, error } = await supabase
@@ -47,7 +50,7 @@ export async function createRoutine({
 }: {
   p_name: string;
   exercises: SelectedRoutineExercise[];
-}) {
+}): Promise<string> {
   const { data: createdRoutineId, error: routineError } = await supabase.rpc(
     "create_routine_with_exercises",
     {
@@ -74,8 +77,8 @@ export async function updateRoutine({
   p_routine_id: string;
   p_name: string;
   exercises: SelectedRoutineExercise[];
-}) {
-  const { data: createdRoutineId, error: routineError } = await supabase.rpc(
+}): Promise<string> {
+  const { data: updatedRoutineId, error: routineError } = await supabase.rpc(
     "update_routine_with_exercises",
     {
       p_routine_id,
@@ -91,10 +94,10 @@ export async function updateRoutine({
 
   if (routineError) throw routineError;
 
-  return createdRoutineId;
+  return updatedRoutineId;
 }
 
-export async function deleteRoutine(routine_id: string) {
+export async function deleteRoutine(routine_id: string): Promise<boolean> {
   const userId = await getCurrentUserId();
 
   const { error } = await supabase

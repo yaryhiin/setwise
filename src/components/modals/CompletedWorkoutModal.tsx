@@ -3,13 +3,13 @@ import confetti from "canvas-confetti";
 import { useTranslation } from "react-i18next";
 import { LoaderCircle } from "lucide-react";
 
-import styles from "../styles/modules/CompletedWorkoutModal.module.scss";
+import styles from "../../styles/modules/CompletedWorkoutModal.module.scss";
 
-import type { PreferredWeightUnit } from "../types/profile";
-import type { PreviousExerciseRow, Workout } from "../types/workout";
+import type { PreferredWeightUnit } from "../../types/profile";
+import type { PreviousExerciseRow, Workout } from "../../types/workout";
 
-import { calculatePassedSeconds, formatDuration } from "../utils/utils";
-import { hasExerciseImproved } from "../utils/setsComparison";
+import { calculatePassedSeconds, formatDuration } from "../../utils/utils";
+import { hasExerciseImproved } from "../../utils/setsComparison";
 
 type ActionState =
   | { phase: "idle" }

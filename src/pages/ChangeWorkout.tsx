@@ -8,10 +8,10 @@ import type { ExerciseCategory, ExerciseDB } from "../types/exercise";
 import type { Workout } from "../types/workout";
 import type { PreferredWeightUnit } from "../types/profile";
 
-import ExecuteModal from "../components/ExecuteModal";
+import ExecuteModal from "../components/modals/ExecuteModal";
 import WorkoutForm from "../components/WorkoutForm";
 import LoadingScreen from "../components/LoadingScreen";
-import InfoModal from "../components/InfoModal";
+import InfoModal from "../components/modals/InfoModal";
 
 import { createExercise, getExercises } from "../services/exercises";
 import {
@@ -275,7 +275,7 @@ const ChangeWorkout = () => {
           onClose={() => {
             setShowModal(false);
           }}
-          onDelete={handleDelete}
+          onConfirm={handleDelete}
         />
       )}
       {errorLoading && (
@@ -283,7 +283,7 @@ const ChangeWorkout = () => {
           text={t("modal.errorLoading.workout")}
           btnText={t("common.retry")}
           onClose={handleBack}
-          onDelete={loadData}
+          onConfirm={loadData}
         />
       )}
       <InfoModal state={state} />

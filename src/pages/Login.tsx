@@ -64,6 +64,7 @@ const Login = () => {
 
     setEmail("");
     setPassword("");
+    console.log("Redirect:", redirect);
     navigate(
       redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : "/",
     );

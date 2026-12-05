@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Minus, Plus, X } from "lucide-react";
 
-import styles from "../styles/modules/TargetsModal.module.scss";
-import type { Targets } from "../types/routine";
+import styles from "../../styles/modules/TargetsModal.module.scss";
+import type { Targets } from "../../types/routine";
 
 type TargetsModalProps = {
   targets: Targets;

@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import Header from "./Header";
 import NavButtons from "./NavButtons";
-import ExecuteModal from "./ExecuteModal";
+import ExecuteModal from "./modals/ExecuteModal";
+import ImportSharedRoutineModal from "./modals/ImportSharedRoutineModal";
 
 const ACTIVE_WORKOUT_ROUTINE_KEY = "activeWorkoutRoutine";
 const ACTIVE_WORKOUT_KEY = "activeWorkout";
@@ -43,7 +44,23 @@ export default function Layout({
   const navigate = useNavigate();
 
   const [showModal, setShowModal] = useState(false);
+  const [showImportSharedRoutineModal, setShowImportSharedImportModal] =
+    useState(false);
+  const [sharedRoutineId, setSharedRoutineId] = useState("");
 
+  useEffect(() => {
+    const match = matchPath("/shared/routines/:id", location.pathname);
+    if (match?.params.id) {
+      if (session) {
+        setSharedRoutineId(match.params.id);
+        setShowImportSharedImportModal(true);
+      } else {
+        navigate(`/login?redirect=${encodeURIComponent(location.pathname)}`);
+      }
+    }
+  }, [location.pathname]);
+
+  //Cleanup useEffect
   useEffect(() => {
     const activeWorkout = localStorage.getItem(ACTIVE_WORKOUT_KEY);
     if (session) {
@@ -104,6 +121,15 @@ export default function Layout({
       )}
       <main className="container">
         <Outlet />
+        {showImportSharedRoutineModal && sharedRoutineId !== "" && (
+          <ImportSharedRoutineModal
+            onClose={() => {
+              setShowImportSharedImportModal(false);
+              navigate("/");
+            }}
+            routineId={sharedRoutineId}
+          />
+        )}
         {showModal && (
           <ExecuteModal
             text={t("modal.continueWorkout")}
@@ -116,7 +142,7 @@ export default function Layout({
               else navigate("workout");
               setShowModal(false);
             }}
-            onDelete={() => {
+            onConfirm={() => {
               setShowModal(false);
               localStorage.removeItem(ACTIVE_WORKOUT_KEY);
               localStorage.removeItem(ACTIVE_WORKOUT_SECONDS_KEY);

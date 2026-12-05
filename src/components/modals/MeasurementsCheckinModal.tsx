@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
-import LoadingScreen from "./LoadingScreen";
+import LoadingScreen from "../LoadingScreen";
 import { useTranslation } from "react-i18next";
 
-import styles from "../styles/modules/Modal.module.scss";
+import styles from "../../styles/modules/Modal.module.scss";
 
-import type { MeasurementTypeDB } from "../types/measurements";
+import type { MeasurementTypeDB } from "../../types/measurements";
 
 import ExecuteModal from "./ExecuteModal";
-import InfoModal from "../components/InfoModal";
+import InfoModal from "./InfoModal";
 
 import {
   createMeasurementType,
   archiveMeasurementType,
   getMeasurementTypes,
   createMeasurementLog,
-} from "../services/measurements";
-import { convertValueToBaseUnit } from "../utils/utils";
+} from "../../services/measurements";
+import { convertValueToBaseUnit } from "../../utils/utils";
 
-import { useAsyncAction } from "../hooks/useAsyncAction";
+import { useAsyncAction } from "../../hooks/useAsyncAction";
 
 type MeasurementsCheckinModalProps = {
   unit: "cm" | "in";
@@ -250,7 +250,7 @@ const MeasurementsCheckinModal = ({
             text={`${t("measurementsCheckin.delete.part1")} ${chosenType?.name}${t("measurementsCheckin.delete.part2")}`}
             btnText={t("common.yes")}
             onClose={() => setShowModal(false)}
-            onDelete={handleDeleteType}
+            onConfirm={handleDeleteType}
           />
         )}
         <div className="buttonContainer">

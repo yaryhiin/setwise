@@ -1,0 +1,107 @@
+.heading {
+  margin: 0;
+}
+
+.loadingCloseBtn {
+  border: none;
+  background: none;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-end;
+}
+
+.routineDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  h3,
+  p {
+    margin: 0;
+  }
+}
+
+.missingExercises {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  width: 90%;
+  h4,
+  p {
+    margin: 0;
+  }
+
+  select {
+    font-size: 13px;
+    width: 90%;
+    margin-top: 5px;
+  }
+}
+
+.exercisesList {
+  padding: 15px;
+  max-height: 30dvh;
+  overflow: auto;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--card);
+}
+
+.exerciseElement {
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  width: 90%;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+
+  &:first-of-type {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    border: none;
+  }
+}
+
+.exerciseCategory {
+  color: var(--text-muted);
+}
+
+.exerciseButtons {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  justify-content: center;
+  width: 100%;
+  button {
+    border: none;
+    background-color: transparent;
+    width: fit-content;
+    height: 30px;
+  }
+}
+
+.importBtn,
+.importBtn:hover {
+  background-color: var(--accent);
+  width: fit-content;
+  padding: 10px 15px;
+}
+
+button.chosen {
+  background-color: rgb(var(--selected));
+}

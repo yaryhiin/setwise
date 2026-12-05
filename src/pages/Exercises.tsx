@@ -14,10 +14,10 @@ import type { ExerciseCategory, ExerciseDB } from "../types/exercise";
 import type { PreferredWeightUnit } from "../types/profile";
 
 import LoadingScreen from "../components/LoadingScreen";
-import ManageExerciseModal from "../components/ManageExerciseModal";
-import ExecuteModal from "../components/ExecuteModal";
-import InfoModal from "../components/InfoModal";
-import ExerciseHistoryModal from "../components/ExerciseHistoryModal";
+import ManageExerciseModal from "../components/modals/ManageExerciseModal";
+import ExecuteModal from "../components/modals/ExecuteModal";
+import InfoModal from "../components/modals/InfoModal";
+import ExerciseHistoryModal from "../components/modals/ExerciseHistoryModal";
 
 import {
   createExercise,
@@ -257,7 +257,7 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
           text={t("modal.delete.exercise")}
           btnText={t("common.delete")}
           onClose={() => setShowMessageModal(false)}
-          onDelete={() => {
+          onConfirm={() => {
             handleDeleteExercise(chosenExercise);
             setShowMessageModal(false);
           }}

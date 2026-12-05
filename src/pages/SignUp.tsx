@@ -9,7 +9,7 @@ import styles from "../styles/modules/FormLayout.module.scss";
 
 import type { AuthErrors } from "../types/errors";
 
-import MessageModal from "../components/MessageModal";
+import MessageModal from "../components/modals/MessageModal";
 
 const MODAL_TITLE = "Account created";
 const MODAL_TEXT =

@@ -2,16 +2,16 @@ import cn from "classnames";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-import styles from "../styles/modules/ChooseExerciseModal.module.scss";
+import styles from "../../styles/modules/ChooseExerciseModal.module.scss";
 
 import type {
   ExerciseCategory,
   ExerciseDB,
   ExerciseCategoryGroup,
-} from "../types/exercise";
+} from "../../types/exercise";
 
 import CreateExerciseModal from "./ManageExerciseModal";
-import { categoryGroups } from "../services/defaults";
+import { categoryGroups } from "../../services/defaults";
 
 type ChooseExerciseModalProps = {
   initialSelectedExerciseId?: string;

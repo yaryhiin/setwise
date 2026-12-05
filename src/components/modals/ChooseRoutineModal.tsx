@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import styles from "../styles/modules/Home.module.scss";
-import type { RoutineDB } from "../types/routine";
+import styles from "../../styles/modules/Home.module.scss";
+import type { RoutineDB } from "../../types/routine";
 import { X } from "lucide-react";
 
 type ChooseRoutineModal = {

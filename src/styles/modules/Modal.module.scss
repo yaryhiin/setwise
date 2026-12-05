@@ -192,6 +192,12 @@
   font-weight: 600;
 }
 
+.actionBtn {
+  min-width: 90px;
+  width: fit-content;
+  padding: 5px 15px;
+}
+
 .saveBtn {
   background-color: var(--accent);
   color: var(--text);

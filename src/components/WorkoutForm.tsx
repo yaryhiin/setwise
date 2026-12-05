@@ -25,9 +25,9 @@ import type { ExerciseCategory, ExerciseDB } from "../types/exercise.ts";
 import type { PreferredWeightUnit } from "../types/profile";
 import type { Dispatch, SetStateAction } from "react";
 
-import ExecuteModal from "./ExecuteModal";
-import ChooseExerciseModal from "../components/ChooseExerciseModal";
-import ExerciseHistoryModal from "./ExerciseHistoryModal";
+import ExecuteModal from "./modals/ExecuteModal.tsx";
+import ChooseExerciseModal from "./modals/ChooseExerciseModal.tsx";
+import ExerciseHistoryModal from "./modals/ExerciseHistoryModal.tsx";
 
 import {
   formatTime,
@@ -1102,7 +1102,7 @@ const WorkoutForm = ({
           text={t("modal.delete.exerciseWorkout")}
           btnText={t("common.delete")}
           onClose={() => setShowRemoveExerciseModal(false)}
-          onDelete={removeExercise}
+          onConfirm={removeExercise}
         />
       )}
       {showChooseExerciseModal && exercises && addExercise && (

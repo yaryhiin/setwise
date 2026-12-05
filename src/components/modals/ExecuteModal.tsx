@@ -1,19 +1,19 @@
 import cn from "classnames";
 import { useTranslation } from "react-i18next";
 
-import styles from "../styles/modules/Modal.module.scss";
+import styles from "../../styles/modules/Modal.module.scss";
 
 type ExecuteModalProps = {
   text: string;
   btnText: string;
   onClose: () => void;
-  onDelete: () => void;
+  onConfirm: () => void;
 };
 
 const ExecuteModal = ({
   text,
   onClose,
-  onDelete,
+  onConfirm,
   btnText,
 }: ExecuteModalProps) => {
   const { t } = useTranslation();
@@ -27,8 +27,8 @@ const ExecuteModal = ({
         </p>
         <div className="buttonContainer">
           <button
-            className={cn(styles.deleteBtn, "button")}
-            onClick={() => onDelete()}
+            className={cn(styles.actionBtn, "button")}
+            onClick={() => onConfirm()}
           >
             {btnText}
           </button>

@@ -10,9 +10,9 @@ import type { ExerciseDB } from "../types/exercise";
 
 import { getExercises } from "../services/exercises";
 
-import ChooseExerciseModal from "../components/ChooseExerciseModal";
+import ChooseExerciseModal from "../components/modals/ChooseExerciseModal";
 import type { SelectedRoutineExercise } from "../types/routine";
-import TargetsModal from "../components/TargetsModal";
+import TargetsModal from "../components/modals/TargetsModal";
 import type { ProfileDB } from "../types/profile";
 import { updateProfile } from "../services/profiles";
 

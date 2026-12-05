@@ -3,16 +3,16 @@ import { useTranslation } from "react-i18next";
 import { useState, useEffect, useRef } from "react";
 import { Pencil, Trash2, EllipsisVertical } from "lucide-react";
 
-import styles from "../styles/modules/ManageLogModal.module.scss";
+import styles from "../../styles/modules/ManageLogModal.module.scss";
 
-import { useOutsideClick } from "../hooks/useOutsideClick";
-import { convertValueToBaseUnit } from "../utils/utils";
+import { useOutsideClick } from "../../hooks/useOutsideClick";
+import { convertValueToBaseUnit } from "../../utils/utils";
 
-import type { MeasurementTypeDB } from "../types/measurements";
+import type { MeasurementTypeDB } from "../../types/measurements";
 import type {
   PreferredMeasurementUnit,
   PreferredWeightUnit,
-} from "../types/profile";
+} from "../../types/profile";
 
 import ExecuteModal from "./ExecuteModal";
 
@@ -328,7 +328,7 @@ const ManageLogModal = ({
             onClose={() => {
               setShowDeleteModal(false);
             }}
-            onDelete={() => {
+            onConfirm={() => {
               if (onArchiveType) onArchiveType(typeId);
               setShowDeleteModal(false);
             }}

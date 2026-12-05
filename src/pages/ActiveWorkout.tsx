@@ -9,9 +9,9 @@ import type { Workout, PreviousExerciseRow } from "../types/workout";
 import type { ExerciseCategory, ExerciseDB } from "../types/exercise";
 import type { PreferredWeightUnit } from "../types/profile";
 
-import ExecuteModal from "../components/ExecuteModal";
+import ExecuteModal from "../components/modals/ExecuteModal";
 import WorkoutForm from "../components/WorkoutForm";
-import InfoModal from "../components/InfoModal";
+import InfoModal from "../components/modals/InfoModal";
 import LoadingScreen from "../components/LoadingScreen";
 
 import { getRoutineDetails } from "../services/routines";
@@ -32,7 +32,7 @@ import { getProfile } from "../services/profiles";
 import { createEmptyWorkout } from "../services/defaults";
 
 import { useAsyncAction } from "../hooks/useAsyncAction";
-import CompletedWorkoutModal from "../components/CompletedWorkoutModal";
+import CompletedWorkoutModal from "../components/modals/CompletedWorkoutModal";
 
 const ACTIVE_WORKOUT_ROUTINE_KEY = "activeWorkoutRoutine";
 const ACTIVE_WORKOUT_KEY = "activeWorkout";
@@ -342,14 +342,14 @@ const ActiveWorkout = () => {
           text={t("modal.back")}
           btnText={t("common.exit")}
           onClose={() => setShowBackModal(false)}
-          onDelete={handleBack}
+          onConfirm={handleBack}
         />
       )}
       {showFinishModal && (
         <ExecuteModal
           text={t("modal.finish")}
           btnText={t("common.finish")}
-          onDelete={finishWorkout}
+          onConfirm={finishWorkout}
           onClose={() => {
             setShowFinishModal(false);
           }}

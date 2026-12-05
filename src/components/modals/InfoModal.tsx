@@ -1,7 +1,7 @@
 import { CircleCheck, CircleX, LoaderCircle, Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import styles from "../styles/modules/InfoModal.module.scss";
+import styles from "../../styles/modules/InfoModal.module.scss";
 
 type ActionState =
   | { phase: "idle" }

@@ -9,7 +9,7 @@ import type {
   PreferredMeasurementUnit,
 } from "../types/profile";
 
-import InfoModal from "../components/InfoModal";
+import InfoModal from "../components/modals/InfoModal";
 
 import { useAsyncAction } from "../hooks/useAsyncAction";
 

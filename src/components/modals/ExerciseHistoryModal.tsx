@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import LoadingScreen from "./LoadingScreen";
+import LoadingScreen from "../LoadingScreen";
 
-import styles from "../styles/modules/ExerciseHistoryModal.module.scss";
+import styles from "../../styles/modules/ExerciseHistoryModal.module.scss";
 
-import type { ExerciseHistory } from "../types/exercise";
-import type { Range } from "../types/workout";
+import type { ExerciseHistory } from "../../types/exercise";
+import type { Range } from "../../types/workout";
 
-import { getExercisesLogs } from "../services/exercises";
+import { getExercisesLogs } from "../../services/exercises";
 
-import { formatDate, formatValueBasedOnUnit, formatTime } from "../utils/utils";
-import type { PreferredWeightUnit } from "../types/profile";
+import {
+  formatDate,
+  formatValueBasedOnUnit,
+  formatTime,
+} from "../../utils/utils";
+import type { PreferredWeightUnit } from "../../types/profile";
 
 type ExerciseHistoryModalProps = {
   exerciseId: string;

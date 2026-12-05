@@ -1,0 +1,48 @@
+.title {
+  margin: 0;
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.linkPreview {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--card);
+
+  div {
+    justify-self: flex-start;
+    text-align: left;
+    min-width: 0;
+  }
+
+  button {
+    width: 24px;
+    height: 24px;
+    justify-self: flex-end;
+    border: none;
+    padding: 0;
+  }
+
+  p {
+    margin: 5px;
+
+    &:first-child {
+      color: var(--text-secondary);
+    }
+
+    &:last-child {
+      width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}

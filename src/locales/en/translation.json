@@ -23,7 +23,10 @@
     "retry": "Retry",
     "targets": "Targets",
     "setTargets": "Set Targets",
-    "optional": "Optional"
+    "optional": "Optional",
+    "cancel": "Cancel",
+    "share": "Share",
+    "close": "Close"
   },
   "onboarding": {
     "next": "Next",
@@ -213,7 +216,18 @@
       "exercise": "You need to add at least 1 exercise"
     },
     "add": "+ Add Exercise",
-    "create": "+ Create Routine"
+    "create": "+ Create Routine",
+    "myRoutines": "My routines",
+    "sharedRoutines": "Shared routines",
+    "shared": {
+      "sharing": "Sharing",
+      "copy": "Copy link",
+      "enable": "Enable",
+      "enabled": "enabled",
+      "disable": "Disable",
+      "disabled": "disabled",
+      "desc": "Manage the routines you've shared with others."
+    }
   },
   "modal": {
     "errorLoading": {
@@ -223,6 +237,7 @@
     "back": "Are you sure you want to exit? \n All unsaved progress will be lost.",
     "delete": {
       "exercise": "Are you sure you want to delete this exercise? \n It will be removed from your existing routines",
+      "sharedRoutine": "Are you sure you want to delete this shared routine? If you don't want others to use it, you can simply disable sharing.",
       "routine": "Are you sure you want to delete this routine?",
       "routineBuilder": "Are you sure you want to delete this exercise from your Routine?",
       "workout": "Are you sure you want to delete this workout? \n This action cannot be undone.",
@@ -471,5 +486,36 @@
   "exerciseHistory": {
     "title": "Exercise History",
     "emptyState": "No exercise history yet"
+  },
+  "importRoutine": {
+    "title": "Import routine",
+    "missingExercises": {
+      "title": "Missing exercises",
+      "desc": "Some exercises in this routine aren't in your exercise library. Choose how you'd like to handle each one before importing."
+    },
+    "create": "Create",
+    "replace": "Replace",
+    "omit": "Omit",
+    "import": "Import routine",
+    "exercisesImport": {
+      "title": "Exercises to import",
+      "desc_one": "{{count}} new exercise will be added to your library",
+      "desc_other": "{{count}} new exercises will be added to your library"
+    },
+    "error": "Please choose an action",
+    "share": {
+      "text": "Do you want to share this routine? \n A shareable copy will be created. Future changes to your personal routine will not affect the shared version.",
+      "button": "Share routine"
+    },
+    "routineUnavailable": {
+      "title": "Routine unavailable",
+      "text": "This routine may no longer exist, or its owner may have disabled sharing. Please check the link or contact the person who shared it."
+    }
+  },
+  "shareSuccessModal": {
+    "title": "Routine shared!",
+    "text": "Your routine is ready to share. You can manage it anytime under Shared routines.",
+    "link": "Sharing link",
+    "copied": "Link copied!"
   }
 }

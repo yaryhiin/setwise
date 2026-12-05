@@ -7,7 +7,7 @@ import { BookOpen, Mail, Pencil } from "lucide-react";
 import styles from "../styles/modules/OAuthConsent.module.scss";
 
 import LoadingScreen from "../components/LoadingScreen";
-import InfoModal from "../components/InfoModal";
+import InfoModal from "../components/modals/InfoModal";
 
 import { useAsyncAction } from "../hooks/useAsyncAction";
 

@@ -33,10 +33,10 @@ const RoutineBuilder = lazy(() => import("./pages/RoutineBuilder"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const ProfileSetup = lazy(() => import("./pages/ProfileSetup"));
 const WeightCheckinModal = lazy(
-  () => import("./components/WeightCheckinModal"),
+  () => import("./components/modals/WeightCheckinModal"),
 );
 const MeasurementsCheckinModal = lazy(
-  () => import("./components/MeasurementsCheckinModal"),
+  () => import("./components/modals/MeasurementsCheckinModal"),
 );
 const WeightHistory = lazy(() => import("./pages/WeightHistory"));
 const MeasurementsHistory = lazy(() => import("./pages/MeasurementsHistory"));
@@ -118,9 +118,18 @@ function App() {
       setSession(data.session);
       setAuthLoading(false);
 
+      let previoudUserId = data.session?.user.id;
+
       const {
         data: { subscription: authSubscription },
       } = supabase.auth.onAuthStateChange((_event, session) => {
+        const currentUserId = session?.user.id;
+
+        if (currentUserId !== previoudUserId) {
+          setProfileLoading(!!session);
+        }
+
+        previoudUserId = currentUserId;
         setSession(session);
         setAuthLoading(false);
       });
@@ -246,6 +255,10 @@ function App() {
                 }
               >
                 <Route path="/" element={<WelcomeScreen />} />
+                <Route
+                  path="/shared/routines/:id"
+                  element={<WelcomeScreen />}
+                />
 
                 <Route path="/signup" element={<SignUp />} />
 
@@ -284,6 +297,10 @@ function App() {
                 }
               >
                 <Route path="/" element={<Home name={profile.name} />} />
+                <Route
+                  path="/shared/routines/:id"
+                  element={<Home name={profile.name} />}
+                />
                 <Route path="/workout" element={<ActiveWorkout />} />
                 <Route
                   path="/workout/routine/:routineId"

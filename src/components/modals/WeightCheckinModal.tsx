@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-import styles from "../styles/modules/Modal.module.scss";
+import styles from "../../styles/modules/Modal.module.scss";
 
-import type { WeightCheckinErrors } from "../types/errors";
+import type { WeightCheckinErrors } from "../../types/errors";
 
-import InfoModal from "../components/InfoModal";
+import InfoModal from "./InfoModal";
 
-import { createWeightLog, getLatestWeightLog } from "../services/weightLogs";
-import { convertValueToBaseUnit, formatDate } from "../utils/utils";
+import { createWeightLog, getLatestWeightLog } from "../../services/weightLogs";
+import { convertValueToBaseUnit, formatDate } from "../../utils/utils";
 
-import { useAsyncAction } from "../hooks/useAsyncAction";
+import { useAsyncAction } from "../../hooks/useAsyncAction";
 
 type WeightCheckinModalProps = {
   unit: "kg" | "lb";
@@ -110,10 +110,7 @@ const WeightCheckinModal = ({
           )}
         </div>
         <div className="buttonContainer">
-          <button
-            className={styles.saveBtn}
-            onClick={handleCreateWeightLog}
-          >
+          <button className={styles.saveBtn} onClick={handleCreateWeightLog}>
             {t("common.save")}
           </button>
           <button className={styles.skipBtn} onClick={onSkip}>

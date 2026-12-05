@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from "vitest";
 
 import MessageModal from "./MessageModal";
 
-import { renderWithProviders } from "../test/render";
+import { renderWithProviders } from "../../test/render";
 
 describe("MessageModal", () => {
   it("renders title and text correctly", () => {

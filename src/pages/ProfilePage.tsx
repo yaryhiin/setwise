@@ -9,8 +9,8 @@ import styles from "../styles/modules/Profile.module.scss";
 
 import type { ProfileDB, Profile } from "../types/profile";
 
-import ExecuteModal from "../components/ExecuteModal";
-import InfoModal from "../components/InfoModal";
+import ExecuteModal from "../components/modals/ExecuteModal";
+import InfoModal from "../components/modals/InfoModal";
 
 import { useAsyncAction } from "../hooks/useAsyncAction";
 
@@ -322,7 +322,7 @@ const ProfilePage = ({
         <div className={styles.sectionContainer}>
           <h2 className={styles.title}>{t("profile.reminders.title")}</h2>
           <div className={styles.inputContainer}>
-            <p className={styles.inputLabel}></p>
+            <p className={styles.inputLabel}>{t("label.bw")}</p>
             <div className="toggle">
               <button
                 type="button"
@@ -374,7 +374,7 @@ const ProfilePage = ({
             </div>
           </div>
           <div className={styles.inputContainer}>
-            <p className={styles.inputLabel}>Measurments</p>
+            <p className={styles.inputLabel}>{t("label.measurement")}</p>
             <div className="toggle">
               <button
                 type="button"
@@ -456,7 +456,7 @@ const ProfilePage = ({
           text={t("modal.logout")}
           btnText={t("auth.logout")}
           onClose={() => setShowLogOutModal(false)}
-          onDelete={handleLogout}
+          onConfirm={handleLogout}
         />
       )}
       <InfoModal state={state} />

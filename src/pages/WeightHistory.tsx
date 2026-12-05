@@ -15,9 +15,9 @@ import type { PreferredWeightUnit } from "../types/profile";
 import type { WeightLogDB } from "../types/weight";
 
 import LoadingScreen from "../components/LoadingScreen";
-import ExecuteModal from "../components/ExecuteModal";
-import ManageLogModal from "../components/ManageLogModal";
-import InfoModal from "../components/InfoModal";
+import ExecuteModal from "../components/modals/ExecuteModal";
+import ManageLogModal from "../components/modals/ManageLogModal";
+import InfoModal from "../components/modals/InfoModal";
 
 import {
   getWeightsHistory,
@@ -249,7 +249,7 @@ const WeightHistory = ({ unit }: WeightHistoryProps) => {
             setShowDeleteModal(false);
             setChosenLogId("");
           }}
-          onDelete={handleDeleteLog}
+          onConfirm={handleDeleteLog}
         />
       )}
       {showAddModal && (

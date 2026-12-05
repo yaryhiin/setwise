@@ -14,7 +14,7 @@ import { getRoutines } from "../services/routines";
 import { formatDate, formatDuration } from "../utils/utils";
 
 import LoadingScreen from "../components/LoadingScreen";
-import ChooseRoutineModal from "../components/ChooseRoutineModal";
+import ChooseRoutineModal from "../components/modals/ChooseRoutineModal";
 
 import { useOutsideClick } from "../hooks/useOutsideClick";
 
