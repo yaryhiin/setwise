@@ -2,7 +2,7 @@
 
 **Setwise** is a full-featured workout tracking web application designed to make logging gym sessions fast while still providing detailed workout, strength, body weight, and measurement history.
 
-Build routines, log every set, track rest times, review previous performance, create supersets, and follow your progress over time — all in one place.
+Build and share routines, log every set, track rest times, review previous performance, create supersets, and follow your progress over time — all in one place.
 
 **Live app:** [setwise.yaryhin.com](https://setwise.yaryhin.com)
 
@@ -29,6 +29,16 @@ Build routines, log every set, track rest times, review previous performance, cr
     <td align="center">
       <img src="./screenshots/routines.png" width="280" /><br />
       <b>Routines</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./screenshots/shared-routines.png" width="280" /><br />
+      <b>Shared Routines</b>
+    </td>
+    <td align="center">
+      <img src="./screenshots/import-routine.png" width="280" /><br />
+      <b>Import Routine</b>
     </td>
   </tr>
 </table>
@@ -64,7 +74,19 @@ Build routines, log every set, track rest times, review previous performance, cr
 - Edit and delete routines
 - Add existing exercises or create new ones while building a routine
 - Reorder exercises
+- Configure target sets and rep ranges for individual exercises
 - Start workouts directly from saved routines
+
+### Routine Sharing
+
+- Share workout routines through unique links
+- Import shared routines into your personal account
+- Automatically match shared exercises with existing exercises in your library
+- Create, replace, or omit missing exercises during import
+- Preserve shared routines as independent snapshots of the original routines
+- Enable, disable, or permanently delete shared routines
+- Restore access to shared routines through existing links after re-enabling sharing
+- Automatically resume the import process after signing in
 
 ### Exercise Library
 
@@ -114,6 +136,13 @@ Charts also display the current value, total change, and number of recorded entr
 - Track individual measurement types over time
 - Configure measurement check-in reminders
 
+### User Onboarding
+
+- Interactive onboarding tour for new users
+- Step-by-step introduction to the core application features
+- Localized onboarding instructions
+- Persistent onboarding completion status
+
 ### Personalization
 
 - Light and dark themes
@@ -134,12 +163,15 @@ Setwise currently supports:
 
 Default exercises and measurement types are also created according to the user's selected language during initial setup.
 
-### Authentication & Persistence
+### Authentication, Security & Persistence
 
 - User authentication powered by Supabase
 - Individual user profiles
 - User-specific exercises, routines, workouts, weight logs, and measurements
 - Active workout state persisted locally so an in-progress session can survive a refresh or accidental page close
+- PostgreSQL Row Level Security (RLS) for user-specific data access
+- Transactional PostgreSQL functions for complex database operations
+- Authentication redirects that preserve the intended destination
 
 ---
 
@@ -152,7 +184,11 @@ The integration enables AI assistants such as ChatGPT to interact directly with 
 **Currently implemented:**
 
 - Search and retrieve exercises from a user's account.
-- Create workout routines using existing exercises.
+- Create and update workout routines.
+- Retrieve routines and their exercise details.
+- Configure exercise targets, including sets and rep ranges.
+- Retrieve workout history with date filtering and pagination.
+- Access detailed workout performance and recorded sets.
 - Authenticate through OAuth 2.1 with Supabase Auth.
 
 The MCP server is deployed on Cloudflare Workers and has been successfully tested with ChatGPT.
@@ -177,6 +213,8 @@ The MCP server is deployed on Cloudflare Workers and has been successfully teste
 - Supabase
 - Supabase Authentication
 - PostgreSQL
+- PostgreSQL RPC functions (PL/pgSQL)
+- Row Level Security (RLS)
 
 ### Charts
 
@@ -192,6 +230,14 @@ The MCP server is deployed on Cloudflare Workers and has been successfully teste
 - Netlify
 - Cloudflare
 - Custom domain: [setwise.yaryhin.com](https://setwise.yaryhin.com)
+
+### Testing & Code Quality
+
+- Vitest
+- React Testing Library
+- Playwright
+- ESLint
+- Prettier
 
 ---
 
@@ -214,12 +260,15 @@ The main goal throughout development has been to keep logging fast and practical
 ```text
 src/
 ├── components/     # Reusable UI and feature components
-├── locales/        # English, Spanish, Russian, and Ukrainian translations
+│   └── modals/     # Confirmation, feedback, and feature modals
+├── hooks/          # Reusable React hooks
+├── locales/        # Application translations
 ├── pages/          # Main application pages
-├── services/       # Supabase queries and application data logic
+├── services/       # Database operations and RPC calls
 ├── styles/         # Global styles and SCSS modules
 ├── types/          # TypeScript types
-├── App.tsx         # Authentication, routing, profile setup, and reminders
+├── utils/          # Shared utility functions
+├── App.tsx         # Authentication, routing, and application state
 ├── i18n.ts         # Internationalization setup
 ├── main.tsx        # Application entry point
 └── supabase.ts     # Supabase client configuration
