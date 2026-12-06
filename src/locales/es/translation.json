@@ -223,6 +223,7 @@
     "shared": {
       "sharing": "Acceso compartido",
       "copy": "Copiar enlace",
+      "copied": "¡Copiado!",
       "enable": "Activar",
       "enabled": "activado",
       "disable": "Desactivar",

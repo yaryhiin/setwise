@@ -16,6 +16,8 @@ import {
   previewSharedRoutine,
 } from "../../services/shared-routines";
 import { getExercises } from "../../services/exercises";
+import { useAsyncAction } from "../../hooks/useAsyncAction";
+import InfoModal from "./InfoModal";
 
 type ImportSharedRoutineModalProps = {
   onClose: () => void;
@@ -27,6 +29,7 @@ const ImportSharedRoutineModal = ({
   routineId,
 }: ImportSharedRoutineModalProps) => {
   const { t } = useTranslation();
+  const { run, state } = useAsyncAction();
   const [sharedRoutineData, setSharedRoutineData] =
     useState<SharedRoutine | null>(null);
   const [missingExercsies, setMissingExercises] = useState<
@@ -87,19 +90,18 @@ const ImportSharedRoutineModal = ({
     if (newErrors) {
       return;
     }
-    try {
-      const data = await importSharedRoutine(
+    const success = await run("saving", async () => {
+      await importSharedRoutine(
         sharedRoutineData.name,
         sharedRoutineData.exercises.filter(
           (exercise) => exercise.id !== "omit",
         ),
       );
-      if (data) {
+    });
+    if (success)
+      setTimeout(() => {
         onClose();
-      }
-    } catch (error) {
-      console.log("Error importing routine:", error);
-    }
+      }, 1000);
   }
 
   if (loading) {
@@ -142,9 +144,7 @@ const ImportSharedRoutineModal = ({
         {!errorOccured ? (
           sharedRoutineData &&
           missingExercsies &&
-          missingExercsies.length > 0 &&
-          exercises &&
-          exercises.length > 0 && (
+          missingExercsies.length > 0 && (
             <div className={styles.missingExercises}>
               <h4>{t("importRoutine.missingExercises.title")}</h4>
               <p>
@@ -155,10 +155,7 @@ const ImportSharedRoutineModal = ({
               <div className={styles.exercisesList}>
                 {missingExercsies.map((exercise) => (
                   // Here and so on using name as unique instead of id, cause multiple ids can be null
-                  <div
-                    className={`${styles.exerciseElement} ${errors[exercise.name] ? "error" : ""}`}
-                    key={exercise.name}
-                  >
+                  <div className={styles.exerciseElement} key={exercise.name}>
                     <div className={styles.exerciseDesc}>
                       <p className={styles.exerciseName}>{exercise.name}</p>
                       <p className={styles.exerciseCategory}>
@@ -192,44 +189,53 @@ const ImportSharedRoutineModal = ({
                             ...prev,
                             [exercise.name]: false,
                           }));
+                          setErrors((prev) => ({
+                            ...prev,
+                            [exercise.name]: false,
+                          }));
                         }}
                       >
                         {t("importRoutine.create")}
                       </button>
-                      <button
-                        className={`${
-                          sharedRoutineData?.exercises.some(
-                            (ex) =>
-                              ex.name === exercise.name &&
-                              ex.id !== "create" &&
-                              ex.id !== null &&
-                              ex.id !== "omit",
-                          )
-                            ? styles.chosen
-                            : ""
-                        }`}
-                        onClick={() => {
-                          setSharedRoutineData((prev) =>
-                            prev
-                              ? {
-                                  ...prev,
-                                  exercises: prev.exercises.map((ex) =>
-                                    ex.name === exercise.name
-                                      ? { ...ex, id: exercises[0].id }
-                                      : ex,
-                                  ),
-                                }
-                              : prev,
-                          );
-                          setShowReplace((prev) => ({
-                            ...prev,
-                            [exercise.name]: true,
-                          }));
-                          console.log(exercise.name);
-                        }}
-                      >
-                        {t("importRoutine.replace")}
-                      </button>
+                      {exercises && exercises.length > 0 && (
+                        <button
+                          className={`${
+                            sharedRoutineData?.exercises.some(
+                              (ex) =>
+                                ex.name === exercise.name &&
+                                ex.id !== "create" &&
+                                ex.id !== null &&
+                                ex.id !== "omit",
+                            )
+                              ? styles.chosen
+                              : ""
+                          }`}
+                          onClick={() => {
+                            setSharedRoutineData((prev) =>
+                              prev
+                                ? {
+                                    ...prev,
+                                    exercises: prev.exercises.map((ex) =>
+                                      ex.name === exercise.name
+                                        ? { ...ex, id: exercises[0].id }
+                                        : ex,
+                                    ),
+                                  }
+                                : prev,
+                            );
+                            setShowReplace((prev) => ({
+                              ...prev,
+                              [exercise.name]: true,
+                            }));
+                            setErrors((prev) => ({
+                              ...prev,
+                              [exercise.name]: false,
+                            }));
+                          }}
+                        >
+                          {t("importRoutine.replace")}
+                        </button>
+                      )}
                       <button
                         className={`${
                           sharedRoutineData?.exercises.some(
@@ -256,36 +262,46 @@ const ImportSharedRoutineModal = ({
                             ...prev,
                             [exercise.name]: false,
                           }));
+                          setErrors((prev) => ({
+                            ...prev,
+                            [exercise.name]: false,
+                          }));
                         }}
                       >
                         {t("importRoutine.omit")}
                       </button>
                     </div>
-                    {showReplace[exercise.name] && (
-                      <select
-                        value={exercises[0].id}
-                        onChange={(e) => {
-                          setSharedRoutineData((prev) =>
-                            prev
-                              ? {
-                                  ...prev,
-                                  exercises: prev.exercises.map((ex) =>
-                                    ex.name === exercise.name
-                                      ? { ...ex, id: e.target.value }
-                                      : ex,
-                                  ),
-                                }
-                              : prev,
-                          );
-                        }}
-                      >
-                        {exercises.map((exercise) => (
-                          <option key={exercise.id} value={exercise.id}>
-                            {exercise.name}
-                          </option>
-                        ))}
-                      </select>
-                    )}
+                    {showReplace[exercise.name] &&
+                      exercises &&
+                      exercises.length > 0 && (
+                        <select
+                          value={
+                            sharedRoutineData.exercises.find(
+                              (ex) => ex.name === exercise.name,
+                            )?.id ?? ""
+                          }
+                          onChange={(e) => {
+                            setSharedRoutineData((prev) =>
+                              prev
+                                ? {
+                                    ...prev,
+                                    exercises: prev.exercises.map((ex) =>
+                                      ex.name === exercise.name
+                                        ? { ...ex, id: e.target.value }
+                                        : ex,
+                                    ),
+                                  }
+                                : prev,
+                            );
+                          }}
+                        >
+                          {exercises.map((exercise) => (
+                            <option key={exercise.id} value={exercise.id}>
+                              {exercise.name}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     {errors[exercise.name] && (
                       <p className="errorMessage">{t("importRoutine.error")}</p>
                     )}
@@ -310,6 +326,7 @@ const ImportSharedRoutineModal = ({
           )}
         </div>
       </div>
+      {<InfoModal state={state} />}
     </div>
   );
 };

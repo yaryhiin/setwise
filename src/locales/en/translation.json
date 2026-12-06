@@ -222,6 +222,7 @@
     "shared": {
       "sharing": "Sharing",
       "copy": "Copy link",
+      "copied": "Copied!",
       "enable": "Enable",
       "enabled": "enabled",
       "disable": "Disable",

@@ -22,6 +22,7 @@ const WORKOUT_DONE = "workoutDone";
 const VIEW_WORKOUT_KEY = "viewWorkout";
 const CHANGE_WORKOUT_KEY = "changeWorkout";
 const ROUTINES_KEY = "routines";
+const SHARED_ROUTINES_KEY = "sharedRoutines";
 const ROUTINE_DRAFT_KEY = "routineDraft";
 
 type LayoutProps = {
@@ -88,6 +89,7 @@ export default function Layout({
       }
       if (!matchPath("/routines/*", location.pathname)) {
         localStorage.removeItem(ROUTINES_KEY);
+        localStorage.removeItem(SHARED_ROUTINES_KEY);
       }
       if (
         !(

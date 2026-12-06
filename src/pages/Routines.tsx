@@ -43,6 +43,7 @@ const Routines = () => {
   const [chosenRoutineId, setChosenRoutineId] = useState("");
   const [showSharedRoutineList, setShowSharedRoutineList] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [copiedId, setCopiedId] = useState("");
 
   const [sharedRoutineId, setSharedRoutineId] = useState("");
   const [showMessageModal, setShowMessageModal] = useState(false);
@@ -179,11 +180,11 @@ const Routines = () => {
 
     if (success) {
       setSharedRoutineId("");
+      if (sharedRoutines?.length === 0) setShowSharedRoutineList(false);
       setSharedRoutines((prev) =>
         prev ? prev.filter((routine) => routine.id !== sharedRoutineId) : null,
       );
       setShowDeleteSharedRoutineModal(false);
-      if (sharedRoutines?.length ?? 0 < 1) setShowSharedRoutineList(false);
     }
   }
 
@@ -191,6 +192,12 @@ const Routines = () => {
     await navigator.clipboard.writeText(
       `https://setwise.yaryhin.com/shared/routines/${routineId}`,
     );
+
+    setCopiedId(routineId);
+
+    setTimeout(() => {
+      setCopiedId("");
+    }, 1000);
   }
 
   if (loading) {
@@ -228,8 +235,7 @@ const Routines = () => {
           </button>
         </div>
       )}
-      {!showSharedRoutineList &&
-      !(sharedRoutines && sharedRoutines.length > 0) ? (
+      {!showSharedRoutineList ? (
         <div className={styles.buttonContainer}>
           <button
             className={styles.createRoutineBtn}
@@ -283,7 +289,9 @@ const Routines = () => {
                   }}
                 >
                   {routine.is_active
-                    ? t("routine.shared.copy")
+                    ? copiedId === routine.id
+                      ? t("routine.shared.copied")
+                      : t("routine.shared.copy")
                     : t("routine.shared.enable")}
                 </button>
                 <button
@@ -298,7 +306,9 @@ const Routines = () => {
                 >
                   {routine.is_active
                     ? t("routine.shared.disable")
-                    : t("routine.shared.copy")}
+                    : copiedId === routine.id
+                      ? t("routine.shared.copied")
+                      : t("routine.shared.copy")}
                 </button>
                 <button
                   className={styles.deleteRoutineBtn}

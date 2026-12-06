@@ -36,7 +36,7 @@ const ShareSuccessModal = ({
             <p className={styles.link}>
               {copied
                 ? t("shareSuccessModal.copied")
-                : `https://setwise.app/shared/routines/${sharedRoutineId}`}
+                : `https://setwise.yaryhin.com/shared/routines/${sharedRoutineId}`}
             </p>
           </div>
           <button onClick={handleCopyLink}>
