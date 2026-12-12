@@ -131,6 +131,9 @@ const OnboardingScreen = ({ profile, setProfile }: OnboardingScreenProps) => {
               addExercise={(name, category) => {
                 console.log(name);
                 console.log(category);
+                return new Promise((resolve) => {
+                  resolve({ success: true });
+                });
               }}
               chooseExercise={(exercise) => {
                 setChosenExercise({

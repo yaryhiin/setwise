@@ -54,7 +54,7 @@ const WeightCheckinModal = ({
     const weight = Number(newWeight);
     const weightInKg = convertValueToBaseUnit(weight, unit);
 
-    const success = await run("saving", async () => {
+    const {success} = await run("saving", async () => {
       await createWeightLog(weightInKg, new Date().toISOString());
     });
     if (success) {

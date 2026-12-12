@@ -355,7 +355,8 @@
     "category": "Categoría:",
     "error": {
       "name": "Debes introducir un nombre para el ejercicio",
-      "category": "Debes elegir una categoría"
+      "category": "Debes elegir una categoría",
+      "duplicate": "Ya existe un ejercicio con este nombre."
     }
   },
   "categories": {

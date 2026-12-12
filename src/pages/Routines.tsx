@@ -98,7 +98,7 @@ const Routines = () => {
   }, [sharedRoutines]);
 
   async function handleDeleteRoutine(id: string) {
-    const success = await run("deleting", async () => {
+    const { success } = await run("deleting", async () => {
       await deleteRoutine(id);
     });
 
@@ -115,7 +115,7 @@ const Routines = () => {
     if (routineId === "") {
       return;
     }
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       const sharedRoutine = await shareRoutine(routineId);
       if (sharedRoutine) {
         setSharedRoutineId(sharedRoutine);
@@ -134,7 +134,7 @@ const Routines = () => {
   async function handleEnableSharing(routineId: string) {
     if (routineId === "") return;
 
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       await enableSharing(routineId);
     });
 
@@ -154,7 +154,7 @@ const Routines = () => {
   async function handleDisableSharing(routineId: string) {
     if (routineId === "") return;
 
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       await disableSharing(routineId);
     });
 
@@ -174,7 +174,7 @@ const Routines = () => {
   async function handleDeleteSharedRoutine() {
     if (sharedRoutineId === "") return;
 
-    const success = await run("deleting", async () => {
+    const { success } = await run("deleting", async () => {
       await deleteSharedRoutine(sharedRoutineId);
     });
 

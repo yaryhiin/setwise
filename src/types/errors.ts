@@ -7,6 +7,7 @@ export type AuthErrors = {
 export type AddErrors = {
   name: boolean;
   category: boolean;
+  duplicate: boolean;
 };
 
 export type RoutineErrors = {

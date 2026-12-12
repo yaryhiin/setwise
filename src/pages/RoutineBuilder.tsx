@@ -152,7 +152,7 @@ const RoutineBuilder = () => {
       return;
     }
 
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       await createRoutine({
         p_name: routineDraft.name,
         exercises: routineDraft.exercises.map((exercise) => ({
@@ -179,7 +179,7 @@ const RoutineBuilder = () => {
       setErrors(newErrors);
       return;
     }
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       await updateRoutine({
         p_routine_id: routineId,
         p_name: routineDraft.name,
@@ -200,13 +200,14 @@ const RoutineBuilder = () => {
   }
 
   async function addExercise(name: string, category: ExerciseCategory) {
-    await run("saving", async () => {
+    const result = await run("saving", async () => {
       const createdExercise = await createExercise({ name, category });
       if (createExercise)
         setExercises((prev) =>
           prev ? [...prev, createdExercise] : [createExercise],
         );
     });
+    return result;
   }
 
   function chooseExercise(exercise: ExerciseDB) {
@@ -479,6 +480,7 @@ const RoutineBuilder = () => {
       )}
       {showChooseExerciseModal && exercises && (
         <ChooseExerciseModal
+          initialSelectedExerciseId={chosenExerciseId}
           availableExercises={exercises.filter(
             (exercise) =>
               exercise.id === chosenExerciseId ||

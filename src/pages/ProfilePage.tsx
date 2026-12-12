@@ -79,7 +79,7 @@ const ProfilePage = ({
   }
 
   async function handleSave() {
-    const success = await run("saving", async () => {
+    const {success} = await run("saving", async () => {
       handleUpdateProfile({
         ...profileForm,
         date_of_birth: profileForm.date_of_birth || null,

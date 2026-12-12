@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "typecheck:watch": "tsc --noEmit -p tsconfig.app.json --watch"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.4",

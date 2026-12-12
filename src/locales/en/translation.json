@@ -354,7 +354,8 @@
     "category": "Category:",
     "error": {
       "name": "You need to enter exercise name",
-      "category": "You need to choose exercise category"
+      "category": "You need to choose exercise category",
+      "duplicate": "An exercise with this name already exists."
     }
   },
   "categories": {

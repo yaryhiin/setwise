@@ -1,5 +1,9 @@
 import { useState } from "react";
 
+export type RunResult =
+  | { success: true; error?: never }
+  | { success: false; error: unknown };
+
 type ActionState =
   | { phase: "idle" }
   | { phase: "loading"; type: string }
@@ -11,7 +15,10 @@ export function useAsyncAction() {
     phase: "idle",
   });
 
-  async function run(type: string, action: () => Promise<void>) {
+  async function run(
+    type: string,
+    action: () => Promise<void>,
+  ): Promise<RunResult> {
     setState({ phase: "loading", type });
     try {
       await action();
@@ -19,14 +26,14 @@ export function useAsyncAction() {
       setTimeout(() => {
         setState({ phase: "idle" });
       }, 1000);
-      return true;
+      return { success: true };
     } catch (error) {
       console.error("Error adding exercise:", error);
       setState({ phase: "error" });
       setTimeout(() => {
         setState({ phase: "idle" });
       }, 3000);
-      return false;
+      return { success: false, error: error };
     }
   }
 

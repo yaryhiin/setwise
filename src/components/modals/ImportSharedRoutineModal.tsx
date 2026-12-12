@@ -90,7 +90,7 @@ const ImportSharedRoutineModal = ({
     if (newErrors) {
       return;
     }
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       await importSharedRoutine(
         sharedRoutineData.name,
         sharedRoutineData.exercises.filter(

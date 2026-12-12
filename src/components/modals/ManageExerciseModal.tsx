@@ -6,11 +6,15 @@ import styles from "../../styles/modules/Modal.module.scss";
 
 import type { AddErrors } from "../../types/errors";
 import type { ExerciseCategory, ExerciseDB } from "../../types/exercise";
+import type { RunResult } from "../../hooks/useAsyncAction";
 
 type CreateExerciseModalProps = {
   exercise?: ExerciseDB;
   onClose: () => void;
-  onAddExercise: (name: string, category: ExerciseCategory) => void;
+  onAddExercise: (
+    name: string,
+    category: ExerciseCategory,
+  ) => Promise<RunResult>;
 };
 
 const ManageExerciseModal = ({
@@ -41,18 +45,31 @@ const ManageExerciseModal = ({
   const [errors, setErrors] = useState<AddErrors>({
     name: false,
     category: false,
+    duplicate: false,
   });
 
-  function handleSubmit() {
-    const newErrors = { name: false, category: false };
+  async function handleSubmit() {
+    const newErrors = { name: false, category: false, duplicate: false };
     if (!newExerciseName.trim()) newErrors.name = true;
     if (!newExerciseCategory.trim()) newErrors.category = true;
     if (Object.values(newErrors).some(Boolean)) {
       setErrors(newErrors);
       return;
     }
-    onAddExercise(newExerciseName, newExerciseCategory);
-    onClose();
+    const { success, error } = await onAddExercise(
+      newExerciseName,
+      newExerciseCategory,
+    );
+    if (
+      typeof error == "object" &&
+      error &&
+      "code" in error &&
+      error.code === "23505"
+    ) {
+      setErrors({ ...newErrors, duplicate: true });
+      return;
+    }
+    if (success) onClose();
   }
 
   return (
@@ -72,6 +89,11 @@ const ManageExerciseModal = ({
             />
             {errors.name && (
               <p className="errorMessage">{t("manageExercise.error.name")}</p>
+            )}
+            {errors.duplicate && (
+              <p className="errorMessage">
+                {t("manageExercise.error.duplicate")}
+              </p>
             )}
           </div>
           <div className={styles.categoryContainer}>

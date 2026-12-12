@@ -73,8 +73,7 @@ export async function createExercise(exercise: Exercise) {
     .single();
 
   if (error) {
-    console.error("Error creating exercise:", error);
-    return null;
+    throw error;
   }
 
   return data;

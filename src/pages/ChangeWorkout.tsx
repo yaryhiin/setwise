@@ -172,7 +172,7 @@ const ChangeWorkout = () => {
   }
 
   async function handleDelete() {
-    const success = await run("deleting", async () => {
+    const { success } = await run("deleting", async () => {
       await deleteWorkout(String(workoutId));
       setShowModal(false);
     });
@@ -189,12 +189,13 @@ const ChangeWorkout = () => {
   }
 
   async function addExercise(name: string, category: ExerciseCategory) {
-    await run("saving", async () => {
+    const result = await run("saving", async () => {
       const createdExercise = await createExercise({ name, category });
       setExercises((prev) =>
         prev ? [...prev, createdExercise] : [createdExercise],
       );
     });
+    return result;
   }
 
   async function handleUpdate() {
@@ -208,7 +209,7 @@ const ChangeWorkout = () => {
         ),
       })),
     }));
-    const success = await run("saving", async () => {
+    const { success } = await run("saving", async () => {
       await updateWorkout(
         { ...workout, exercises: formattedWorkoutExercises },
         String(workoutId),

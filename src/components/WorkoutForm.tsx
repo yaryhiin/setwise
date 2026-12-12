@@ -55,6 +55,7 @@ import {
 } from "../utils/workoutForm/supersetActions.ts";
 
 import { useOutsideClick } from "../hooks/useOutsideClick";
+import type { RunResult } from "../hooks/useAsyncAction.ts";
 
 const WORKOUT_SELECTED_EXERCISE_KEY = "workoutSelectedExercise";
 const WORKOUT_SELECTED_SET_KEY = "workoutSelectedSet";
@@ -69,7 +70,10 @@ type WorkoutFormProps = {
   setWorkout?: Dispatch<SetStateAction<Workout>>;
   exercises?: ExerciseDB[];
   previousData?: Record<string, PreviousExerciseRow>;
-  addExercise?: (name: string, category: ExerciseCategory) => Promise<void>;
+  addExercise?: (
+    name: string,
+    category: ExerciseCategory,
+  ) => Promise<RunResult>;
   handleUpdate?: () => Promise<void>;
 };
 
@@ -662,6 +666,7 @@ const WorkoutForm = ({
                           onClick={() => {
                             setShowChooseExerciseModal(true);
                             setShowExerciseOptions(false);
+                            setChosenExerciseId(exercise.exercise_id);
                           }}
                         >
                           <Pencil size={15} />
@@ -1111,7 +1116,12 @@ const WorkoutForm = ({
           availableExercises={exercises.filter(
             (exercise) =>
               exercise.id === chosenExerciseId ||
-              !workout.exercises.some((wEx) => wEx.exercise_id === exercise.id),
+              !workout.exercises.some(
+                (wEx) =>
+                  wEx.exercise_id === exercise.id &&
+                  wEx.id !== chosenExerciseId &&
+                  wEx.exercise_id !== chosenExerciseId,
+              ),
           )}
           onClose={() => {
             setShowChooseExerciseModal(false);

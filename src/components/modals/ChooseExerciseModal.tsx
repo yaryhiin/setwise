@@ -12,12 +12,13 @@ import type {
 
 import CreateExerciseModal from "./ManageExerciseModal";
 import { categoryGroups } from "../../services/defaults";
+import type { RunResult } from "../../hooks/useAsyncAction";
 
 type ChooseExerciseModalProps = {
   initialSelectedExerciseId?: string;
   availableExercises: ExerciseDB[];
   onClose: () => void;
-  addExercise: (name: string, category: ExerciseCategory) => void;
+  addExercise: (name: string, category: ExerciseCategory) => Promise<RunResult>;
   chooseExercise: (exercise: ExerciseDB) => void;
 };
 
@@ -37,7 +38,7 @@ const ChooseExerciseModal = ({
   const [chosenExerciseCategory, setChosenExerciseCategory] = useState<
     ExerciseCategoryGroup | ""
   >("");
-  const [chosenExercise, setChosenExercise] = useState<ExerciseDB>();
+  const [chosenExercise, setChosenExercise] = useState<ExerciseDB | null>(null);
   const [query, setQuery] = useState("");
   const filteredExercises = availableExercises
     ? availableExercises
@@ -61,7 +62,7 @@ const ChooseExerciseModal = ({
     setChosenExercise(
       availableExercises.find(
         (exercise) => exercise.id === initialSelectedExerciseId,
-      ),
+      ) ?? null,
     );
   }, [initialSelectedExerciseId]);
 

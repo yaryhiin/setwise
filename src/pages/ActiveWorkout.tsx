@@ -258,12 +258,13 @@ const ActiveWorkout = () => {
   }, [previousData]);
 
   async function addExercise(name: string, category: ExerciseCategory) {
-    await run("saving", async () => {
+    const result = await run("saving", async () => {
       const createdExercise = await createExercise({ name, category });
       setExercises((prev) =>
         prev ? [...prev, createdExercise] : [createdExercise],
       );
     });
+    return result;
   }
 
   async function finishWorkout() {

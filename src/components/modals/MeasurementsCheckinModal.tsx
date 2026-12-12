@@ -86,7 +86,7 @@ const MeasurementsCheckinModal = ({
       setError(true);
       return;
     }
-    const success = await run("saving", async () => {
+    const {success} = await run("saving", async () => {
       setAddingMeasurement(true);
       const createdType = await createMeasurementType(trimmedName);
       if (createdType)
@@ -127,7 +127,7 @@ const MeasurementsCheckinModal = ({
         };
       });
 
-    const success = await run("saving", async () => {
+    const {success} = await run("saving", async () => {
       await createMeasurementLog(formatedMeasurements);
     });
     if (success) {

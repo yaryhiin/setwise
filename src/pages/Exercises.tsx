@@ -100,16 +100,18 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
   useOutsideClick(menuRef, showOptions, () => setShowOptions(false));
 
   async function addExercise(name: string, category: ExerciseCategory) {
-    await run("saving", async () => {
+    const result = await run("saving", async () => {
       const createdExercise = await createExercise({ name, category });
       setExercises((prev) =>
         prev ? [...prev, createdExercise] : [createdExercise],
       );
     });
+
+    return result;
   }
 
   async function handleUpdateExercise(name: string, category: string) {
-    await run("saving", async () => {
+    const result = await run("saving", async () => {
       if (!chosenExercise) return;
       const updatedExercise = await updateExercise(
         name,
@@ -124,6 +126,8 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
           : null,
       );
     });
+
+    return result;
   }
 
   async function handleDeleteExercise(exercise: ExerciseDB) {
