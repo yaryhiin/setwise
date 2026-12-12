@@ -92,7 +92,7 @@ const ViewWorkout = () => {
     }
 
     loadData();
-  }, []);
+  }, [workoutId]);
 
   useEffect(() => {
     if (!workout) return;

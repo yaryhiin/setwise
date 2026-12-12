@@ -73,7 +73,7 @@ const ChangeWorkout = () => {
     }
 
     loadData();
-  }, []);
+  }, [workoutId]);
 
   useEffect(() => {
     const savedExercises = localStorage.getItem(EXERCISES_KEY);

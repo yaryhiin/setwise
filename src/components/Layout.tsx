@@ -82,7 +82,7 @@ export default function Layout({
         localStorage.removeItem(WORKOUT_SUPERSET);
         localStorage.removeItem(WORKOUT_DONE);
       }
-      if (!matchPath("/history/*", location.pathname)) {
+      if (!matchPath("/history/:id/*", location.pathname)) {
         localStorage.removeItem(CHANGE_WORKOUT_KEY);
         localStorage.removeItem(VIEW_WORKOUT_KEY);
         localStorage.removeItem("errorLoading");
