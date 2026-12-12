@@ -155,7 +155,11 @@ const ImportSharedRoutineModal = ({
               <div className={styles.exercisesList}>
                 {missingExercsies.map((exercise) => (
                   // Here and so on using name as unique instead of id, cause multiple ids can be null
-                  <div className={styles.exerciseElement} key={exercise.name}>
+                  <div
+                    className={styles.exerciseElement}
+                    key={exercise.name}
+                    data-testid="missingExerciseElement"
+                  >
                     <div className={styles.exerciseDesc}>
                       <p className={styles.exerciseName}>{exercise.name}</p>
                       <p className={styles.exerciseCategory}>

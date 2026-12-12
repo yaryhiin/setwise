@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-const email = process.env.E2E_EMAIL;
-const password = process.env.E2E_PASSWORD;
+const email = process.env.E2E_EMAIL_OWNER;
+const password = process.env.E2E_PASSWORD_OWNER;
 
 if (!email || !password) {
   throw new Error("Missing E2E test credentials");
@@ -16,7 +16,7 @@ test("user can create a routine and complete a workout", async ({ page }) => {
   await page.getByRole("textbox", { name: "Email" }).fill(email);
   await page.getByRole("textbox", { name: "Password" }).fill(password);
   await page.getByRole("button", { name: "Log In" }).click();
-  await expect(page.getByText(", Test", { exact: false })).toBeVisible();
+  await expect(page.getByText(", Owner", { exact: false })).toBeVisible();
 
   // Opening Routines
   await page.getByRole("button", { name: "Routines" }).click();
@@ -46,6 +46,7 @@ test("user can create a routine and complete a workout", async ({ page }) => {
   await page.getByRole("button", { name: "Add Set" }).click();
   await page.getByRole("spinbutton", { name: "Reps" }).fill("10");
   await page.getByRole("button", { name: "Complete Set" }).click();
+  await page.waitForTimeout(2000);
   await page.getByRole("button", { name: "Finish" }).click();
   await page.getByRole("button", { name: "Finish" }).nth(1).click();
   await page.getByRole("button", { name: "Done" }).click();

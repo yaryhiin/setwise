@@ -39,7 +39,7 @@ const ShareSuccessModal = ({
                 : `https://setwise.yaryhin.com/shared/routines/${sharedRoutineId}`}
             </p>
           </div>
-          <button onClick={handleCopyLink}>
+          <button onClick={handleCopyLink} aria-label="Copy link">
             {copied ? <Check color="#22c55e" /> : <Copy size={18} />}
           </button>
         </div>

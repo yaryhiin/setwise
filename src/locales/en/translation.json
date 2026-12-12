@@ -209,7 +209,7 @@
     "title": "Routine Name:",
     "title2": "Routines",
     "description": "Manage your workout routines",
-    "emptyState": "No routines yet \n Create your first routine",
+    "emptyState": "No routines yet. \n Create your first routine",
     "placeHolder": "Enter name",
     "error": {
       "name": "You need to enter routine name",
