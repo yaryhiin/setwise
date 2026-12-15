@@ -388,7 +388,7 @@ const WorkoutForm = ({
       const updatedWorkout = {
         ...workout,
         exercises: workout.exercises.map((e) =>
-          e.id === chosenExerciseId
+          e.id === chosenExerciseId || e.exercise_id === chosenExerciseId
             ? { ...buildWorkoutExercise(exercise, e.order_index), id: e.id }
             : e,
         ),

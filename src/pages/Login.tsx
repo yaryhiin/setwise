@@ -49,7 +49,7 @@ const Login = () => {
       return;
     }
 
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -60,11 +60,9 @@ const Login = () => {
       setErrors((prev) => ({ ...prev, password: true, email: true }));
       return;
     }
-    console.log("User logged in successfully:", data);
 
     setEmail("");
     setPassword("");
-    console.log("Redirect:", redirect);
     navigate(
       redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : "/",
     );
