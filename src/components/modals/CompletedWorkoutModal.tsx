@@ -10,6 +10,7 @@ import type { PreviousExerciseRow, Workout } from "../../types/workout";
 
 import { calculatePassedSeconds, formatDuration } from "../../utils/utils";
 import { hasExerciseImproved } from "../../utils/setsComparison";
+import { getPersistedJSON } from "../../utils/storage";
 
 type ActionState =
   | { phase: "idle" }
@@ -38,15 +39,20 @@ const CompletedWorkoutModal = ({
 }: CompletedWorkoutModalProps) => {
   const { t } = useTranslation();
 
-  const passedSeconds = calculatePassedSeconds(workout.started_at);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
+  const passedSeconds = workout.duration_seconds;
+  const [result, setResult] = useState<"success" | "error" | null>(() => {
+    const savedResult = localStorage.getItem("completedModalResult");
+    if (savedResult === "success" || savedResult === "error")
+      return savedResult;
+
+    return null;
+  });
   const message =
     state.phase === "loading"
       ? t("completedWorkoutModal.save")
-      : success
+      : result === "success"
         ? t("completedWorkoutModal.success")
-        : error
+        : result === "error"
           ? t("completedWorkoutModal.error")
           : "";
 
@@ -59,12 +65,16 @@ const CompletedWorkoutModal = ({
   );
 
   useEffect(() => {
-    if (state.phase === "idle" || success || error) return;
+    if (result) localStorage.setItem("completedModalResult", result);
+  }, [result]);
+
+  useEffect(() => {
+    if (state.phase === "idle" || result) return;
     if (state.phase === "success") {
-      setSuccess(true);
+      setResult("success");
       return;
     }
-    if (state.phase === "error") setError(true);
+    if (state.phase === "error") setResult("error");
   }, [state]);
 
   useEffect(() => {
@@ -166,7 +176,7 @@ const CompletedWorkoutModal = ({
         </div>
         <p className={styles.infoMessage}>{message}</p>
 
-        {state.phase === "loading" || success ? (
+        {state.phase === "loading" || result === "success" ? (
           <button
             className={styles.doneBtn}
             disabled={state.phase === "loading"}
@@ -178,11 +188,11 @@ const CompletedWorkoutModal = ({
                 <LoaderCircle size={14} className="loading__spinner" />
               </span>
             ) : (
-              success && t("workout.done")
+              result === "success" && t("workout.done")
             )}
           </button>
         ) : (
-          error && (
+          result === "error" && (
             <div className={styles.buttonContainer}>
               <button className={styles.closeBtn} onClick={onClose}>
                 {t("common.close")}
@@ -190,8 +200,7 @@ const CompletedWorkoutModal = ({
               <button
                 className={styles.retryBtn}
                 onClick={() => {
-                  setError(false);
-                  setSuccess(false);
+                  setResult(null);
                   onRetry();
                 }}
               >

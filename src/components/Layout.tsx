@@ -158,6 +158,7 @@ export default function Layout({
               localStorage.removeItem(WORKOUT_SUPERSET);
               localStorage.removeItem(WORKOUT_DONE);
               localStorage.removeItem("finishedWorkout");
+              localStorage.removeItem("completedModalResult");
             }}
           />
         )}

@@ -268,6 +268,7 @@ const ActiveWorkout = () => {
   }
 
   async function finishWorkout() {
+    setWorkout((prev) => ({ ...prev, duration_seconds: seconds }));
     const formattedWorkoutExercises = workout.exercises.map((exercise) => ({
       ...exercise,
       sets: exercise.sets.map((set) => ({
@@ -280,7 +281,7 @@ const ActiveWorkout = () => {
     }));
     let finishedWorkout: Workout;
     const savedWorkout = localStorage.getItem("finishedWorkout");
-    if (savedWorkout && JSON.parse(savedWorkout).length > 0) {
+    if (savedWorkout) {
       finishedWorkout = JSON.parse(savedWorkout);
     } else {
       finishedWorkout = {
@@ -294,8 +295,8 @@ const ActiveWorkout = () => {
     await run("workout", async () => {
       setWorkoutDone(true);
       localStorage.setItem(WORKOUT_DONE, "done");
-      await createWorkout(finishedWorkout);
       setShowFinishModal(false);
+      await createWorkout(finishedWorkout);
     });
   }
 
@@ -388,11 +389,14 @@ const ActiveWorkout = () => {
             localStorage.removeItem(ACTIVE_WORKOUT_ROUTINE_KEY);
             localStorage.removeItem(WORKOUT_SUPERSET);
             localStorage.removeItem("finishedWorkout");
+            localStorage.removeItem("completedModalResult");
           }}
           onRetry={() => finishWorkout()}
           onClose={() => {
+            localStorage.removeItem(WORKOUT_DONE);
             setWorkoutDone(false);
             localStorage.removeItem("finishedWorkout");
+            localStorage.removeItem("completedModalResult");
           }}
         />
       )}
