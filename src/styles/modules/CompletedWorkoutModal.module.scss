@@ -40,7 +40,7 @@
   margin-top: 5px;
 }
 
-.closeBtn {
+.doneBtn {
   background-color: var(--accent);
   font-size: 16px;
 
@@ -67,4 +67,16 @@
   font-weight: 800;
   font-size: 1rem;
   color: var(--text);
+}
+
+.buttonContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+}
+
+.retryBtn {
+  border-color: var(--accent);
 }

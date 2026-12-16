@@ -23,6 +23,8 @@ type CompletedWorkoutModalProps = {
   previousData: Record<string, PreviousExerciseRow>;
   unit: PreferredWeightUnit;
   onDone: () => void;
+  onRetry: () => Promise<void>;
+  onClose: () => void;
 };
 
 const CompletedWorkoutModal = ({
@@ -31,16 +33,20 @@ const CompletedWorkoutModal = ({
   previousData,
   unit,
   onDone,
+  onRetry,
+  onClose,
 }: CompletedWorkoutModalProps) => {
   const { t } = useTranslation();
 
   const passedSeconds = calculatePassedSeconds(workout.started_at);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(false);
   const message =
     state.phase === "loading"
       ? t("completedWorkoutModal.save")
-      : state.phase === "success" || state.phase === "idle"
+      : success
         ? t("completedWorkoutModal.success")
-        : state.phase === "error"
+        : error
           ? t("completedWorkoutModal.error")
           : "";
 
@@ -51,6 +57,15 @@ const CompletedWorkoutModal = ({
   const [improvement, setImprovement] = useState(
     t("completedWorkoutModal.improvement.generic"),
   );
+
+  useEffect(() => {
+    if (state.phase === "idle" || success || error) return;
+    if (state.phase === "success") {
+      setSuccess(true);
+      return;
+    }
+    if (state.phase === "error") setError(true);
+  }, [state]);
 
   useEffect(() => {
     confetti({
@@ -150,20 +165,41 @@ const CompletedWorkoutModal = ({
           <p className={styles.improvMessage}>{improvement}</p>
         </div>
         <p className={styles.infoMessage}>{message}</p>
-        <button
-          className={styles.closeBtn}
-          disabled={state.phase === "loading"}
-          onClick={onDone}
-        >
-          {state.phase === "loading" ? (
-            <span>
-              {t("infoModal.save.title")}{" "}
-              <LoaderCircle size={14} className="loading__spinner" />
-            </span>
-          ) : (
-            t("workout.done")
-          )}
-        </button>
+
+        {state.phase === "loading" || success ? (
+          <button
+            className={styles.doneBtn}
+            disabled={state.phase === "loading"}
+            onClick={onDone}
+          >
+            {state.phase === "loading" ? (
+              <span>
+                {t("infoModal.save.title")}{" "}
+                <LoaderCircle size={14} className="loading__spinner" />
+              </span>
+            ) : (
+              success && t("workout.done")
+            )}
+          </button>
+        ) : (
+          error && (
+            <div className={styles.buttonContainer}>
+              <button className={styles.closeBtn} onClick={onClose}>
+                {t("common.close")}
+              </button>
+              <button
+                className={styles.retryBtn}
+                onClick={() => {
+                  setError(false);
+                  setSuccess(false);
+                  onRetry();
+                }}
+              >
+                {t("common.retry")}
+              </button>
+            </div>
+          )
+        )}
       </div>
     </div>
   );

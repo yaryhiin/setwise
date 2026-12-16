@@ -278,12 +278,19 @@ const ActiveWorkout = () => {
         ),
       })),
     }));
-    const finishedWorkout: Workout = {
-      ...workout,
-      exercises: formattedWorkoutExercises,
-      finished_at: new Date().toISOString(),
-      duration_seconds: seconds,
-    };
+    let finishedWorkout: Workout;
+    const savedWorkout = localStorage.getItem("finishedWorkout");
+    if (savedWorkout && JSON.parse(savedWorkout).length > 0) {
+      finishedWorkout = JSON.parse(savedWorkout);
+    } else {
+      finishedWorkout = {
+        ...workout,
+        exercises: formattedWorkoutExercises,
+        finished_at: new Date().toISOString(),
+        duration_seconds: seconds,
+      };
+      localStorage.setItem("finishedWorkout", JSON.stringify(finishedWorkout));
+    }
     await run("workout", async () => {
       setWorkoutDone(true);
       localStorage.setItem(WORKOUT_DONE, "done");
@@ -304,6 +311,7 @@ const ActiveWorkout = () => {
     localStorage.removeItem(WORKOUT_REST_START_KEY);
     localStorage.removeItem(ACTIVE_WORKOUT_ROUTINE_KEY);
     localStorage.removeItem(WORKOUT_SUPERSET);
+    localStorage.removeItem("finishedWorkout");
     navigate("/");
   }
 
@@ -379,6 +387,12 @@ const ActiveWorkout = () => {
             localStorage.removeItem(WORKOUT_REST_START_KEY);
             localStorage.removeItem(ACTIVE_WORKOUT_ROUTINE_KEY);
             localStorage.removeItem(WORKOUT_SUPERSET);
+            localStorage.removeItem("finishedWorkout");
+          }}
+          onRetry={() => finishWorkout()}
+          onClose={() => {
+            setWorkoutDone(false);
+            localStorage.removeItem("finishedWorkout");
           }}
         />
       )}
