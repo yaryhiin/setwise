@@ -145,3 +145,11 @@
   font-size: 15px;
   margin: 20px 0;
 }
+
+@media (max-width: 400px) {
+  .routineElementButtons {
+    button {
+      max-width: 75px;
+    }
+  }
+}

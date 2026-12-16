@@ -8,9 +8,8 @@ import styles from "../../styles/modules/CompletedWorkoutModal.module.scss";
 import type { PreferredWeightUnit } from "../../types/profile";
 import type { PreviousExerciseRow, Workout } from "../../types/workout";
 
-import { calculatePassedSeconds, formatDuration } from "../../utils/utils";
+import { formatDuration } from "../../utils/utils";
 import { hasExerciseImproved } from "../../utils/setsComparison";
-import { getPersistedJSON } from "../../utils/storage";
 
 type ActionState =
   | { phase: "idle" }
