@@ -33,6 +33,7 @@ import { createEmptyWorkout } from "../services/defaults";
 
 import { useAsyncAction } from "../hooks/useAsyncAction";
 import CompletedWorkoutModal from "../components/modals/CompletedWorkoutModal";
+import { Trash2 } from "lucide-react";
 
 const ACTIVE_WORKOUT_ROUTINE_KEY = "activeWorkoutRoutine";
 const ACTIVE_WORKOUT_KEY = "activeWorkout";
@@ -86,7 +87,7 @@ const ActiveWorkout = () => {
     }
   });
 
-  const [showBackModal, setShowBackModal] = useState(false);
+  const [showDiscardModal, setShowDiscardModal] = useState(false);
   const [showFinishModal, setShowFinishModal] = useState(false);
 
   useEffect(() => {
@@ -300,8 +301,8 @@ const ActiveWorkout = () => {
     });
   }
 
-  function handleBack() {
-    setShowBackModal(false);
+  function handleDiscard() {
+    setShowDiscardModal(false);
     localStorage.removeItem(ACTIVE_WORKOUT_KEY);
     localStorage.removeItem(ACTIVE_WORKOUT_SECONDS_KEY);
     localStorage.removeItem(EXERCISES_KEY);
@@ -321,13 +322,21 @@ const ActiveWorkout = () => {
   return (
     <div className={styles.workoutContainer}>
       <div className={styles.header}>
-        <h3 className={styles.title}>{workout.name}</h3>
-        <div>
+        <div className={styles.titleContainer}>
+          <h3 className={styles.title}>{workout.name}</h3>
+          <button
+            className={styles.discardBtn}
+            onClick={() => setShowDiscardModal(true)}
+          >
+            <Trash2 size={22} strokeWidth={1.75} stroke="#993030" />
+          </button>
+        </div>
+        <div className={styles.controls}>
           <button
             className={cn(styles.backBtn, styles.button)}
-            onClick={() => setShowBackModal(true)}
+            onClick={() => navigate("/")}
           >
-            {t("common.exit")}
+            {t("common.back")}
           </button>
           <p className={styles.stopwatch}>{formatTime(seconds, "workout")}</p>
           <button
@@ -347,12 +356,12 @@ const ActiveWorkout = () => {
         pageType="active"
         preferredUnit={preferredUnit}
       />
-      {showBackModal && (
+      {showDiscardModal && (
         <ExecuteModal
           text={t("modal.back")}
           btnText={t("common.exit")}
-          onClose={() => setShowBackModal(false)}
-          onConfirm={handleBack}
+          onClose={() => setShowDiscardModal(false)}
+          onConfirm={handleDiscard}
         />
       )}
       {showFinishModal && (

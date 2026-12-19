@@ -1,11 +1,10 @@
 import { Outlet, useLocation, matchPath, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
-import { useTranslation } from "react-i18next";
 
 import Header from "./Header";
 import NavButtons from "./NavButtons";
-import ExecuteModal from "./modals/ExecuteModal";
+import ActiveWorkoutBanner from "./ActiveWorkoutBanner";
 import ImportSharedRoutineModal from "./modals/ImportSharedRoutineModal";
 
 const ACTIVE_WORKOUT_ROUTINE_KEY = "activeWorkoutRoutine";
@@ -40,11 +39,9 @@ export default function Layout({
   language,
   setLanguage,
 }: LayoutProps) {
-  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [showModal, setShowModal] = useState(false);
   const [showImportSharedRoutineModal, setShowImportSharedImportModal] =
     useState(false);
   const [sharedRoutineId, setSharedRoutineId] = useState("");
@@ -65,11 +62,7 @@ export default function Layout({
   useEffect(() => {
     const activeWorkout = localStorage.getItem(ACTIVE_WORKOUT_KEY);
     if (session) {
-      if (activeWorkout && !matchPath("/workout/*", location.pathname)) {
-        setShowModal(true);
-        return;
-      }
-      if (!matchPath("/workout/*", location.pathname)) {
+      if (!matchPath("/workout/*", location.pathname) && !activeWorkout) {
         localStorage.removeItem(ACTIVE_WORKOUT_KEY);
         localStorage.removeItem(ACTIVE_WORKOUT_SECONDS_KEY);
         localStorage.removeItem(EXERCISES_KEY);
@@ -112,15 +105,20 @@ export default function Layout({
 
   return (
     <div className="appShell">
-      {!isActiveWorkout && (
-        <Header
-          toggleTheme={toggleTheme}
-          theme={theme}
-          session={session}
-          language={language}
-          setLanguage={setLanguage}
-        />
-      )}
+      <div className="stickyHeader">
+        {localStorage.getItem(ACTIVE_WORKOUT_KEY) && !isActiveWorkout && (
+          <ActiveWorkoutBanner />
+        )}
+        {!isActiveWorkout && (
+          <Header
+            toggleTheme={toggleTheme}
+            theme={theme}
+            session={session}
+            language={language}
+            setLanguage={setLanguage}
+          />
+        )}
+      </div>
       <main className="container">
         <Outlet />
         {showImportSharedRoutineModal && sharedRoutineId !== "" && (
@@ -130,36 +128,6 @@ export default function Layout({
               navigate("/");
             }}
             routineId={sharedRoutineId}
-          />
-        )}
-        {showModal && (
-          <ExecuteModal
-            text={t("modal.continueWorkout")}
-            btnText={t("common.delete")}
-            onClose={() => {
-              const routineId = localStorage.getItem(
-                ACTIVE_WORKOUT_ROUTINE_KEY,
-              );
-              if (routineId) navigate(`workout/routine/${routineId}`);
-              else navigate("workout");
-              setShowModal(false);
-            }}
-            onConfirm={() => {
-              setShowModal(false);
-              localStorage.removeItem(ACTIVE_WORKOUT_KEY);
-              localStorage.removeItem(ACTIVE_WORKOUT_SECONDS_KEY);
-              localStorage.removeItem(EXERCISES_KEY);
-              localStorage.removeItem(ACTIVE_WORKOUT_PREVIOUS_DATA_KEY);
-              localStorage.removeItem(PREFERRED_UNIT_KEY);
-              localStorage.removeItem(WORKOUT_SELECTED_EXERCISE_KEY);
-              localStorage.removeItem(WORKOUT_SELECTED_SET_KEY);
-              localStorage.removeItem(WORKOUT_REST_START_KEY);
-              localStorage.removeItem(ACTIVE_WORKOUT_ROUTINE_KEY);
-              localStorage.removeItem(WORKOUT_SUPERSET);
-              localStorage.removeItem(WORKOUT_DONE);
-              localStorage.removeItem("finishedWorkout");
-              localStorage.removeItem("completedModalResult");
-            }}
           />
         )}
       </main>

@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
-import { Eye, Pencil, EllipsisVertical } from "lucide-react";
+import { Eye, Pencil, EllipsisVertical, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import styles from "../styles/modules/Home.module.scss";
@@ -8,15 +8,18 @@ import styles from "../styles/modules/Home.module.scss";
 import type { RoutineDB } from "../types/routine";
 import type { WorkoutDB } from "../types/workout";
 
-import { getLatestWorkouts } from "../services/workouts";
+import { deleteWorkout, getLatestWorkouts } from "../services/workouts";
 import { getRoutines } from "../services/routines";
 
 import { formatDate, formatDuration } from "../utils/utils";
 
 import LoadingScreen from "../components/LoadingScreen";
+import InfoModal from "../components/modals/InfoModal";
 import ChooseRoutineModal from "../components/modals/ChooseRoutineModal";
 
 import { useOutsideClick } from "../hooks/useOutsideClick";
+import { useAsyncAction } from "../hooks/useAsyncAction";
+import ExecuteModal from "../components/modals/ExecuteModal";
 
 type HomeProps = {
   name: string;
@@ -25,6 +28,7 @@ type HomeProps = {
 const Home = ({ name }: HomeProps) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { run, state } = useAsyncAction();
 
   const [workouts, setWorkouts] = useState<WorkoutDB[]>([]);
   const [routines, setRoutines] = useState<RoutineDB[]>([]);
@@ -33,6 +37,7 @@ const Home = ({ name }: HomeProps) => {
 
   const menuRef = useRef<HTMLDivElement>(null);
   const [showOptions, setShowOptions] = useState(false);
+  const [showDeleteWorkoutModal, setShowDeleteWorkoutModal] = useState(false);
 
   const [showChooseRoutineModal, setShowChooseRoutineModal] = useState(false);
 
@@ -40,8 +45,7 @@ const Home = ({ name }: HomeProps) => {
     async function loadData() {
       setLoading(true);
       try {
-        const workoutsData = await getLatestWorkouts(4);
-        setWorkouts(workoutsData);
+        await loadWorkouts();
         const routinesData = await getRoutines();
         setRoutines(routinesData);
       } catch (error) {
@@ -55,6 +59,29 @@ const Home = ({ name }: HomeProps) => {
   }, []);
 
   useOutsideClick(menuRef, showOptions, () => setShowOptions(false));
+
+  async function loadWorkouts() {
+    try {
+      const workoutsData = await getLatestWorkouts(4);
+      setWorkouts(workoutsData);
+    } catch (error) {
+      console.error("Error loading data:", error);
+    }
+  }
+
+  async function handleDeleteWorkout() {
+    if (!chosenWorkoutId) return;
+
+    const { success } = await run("deleting", async () => {
+      await deleteWorkout(chosenWorkoutId);
+      setShowDeleteWorkoutModal(false);
+      setChosenWorkoutId("");
+    });
+
+    if (success) {
+      await loadWorkouts();
+    }
+  }
 
   if (loading) {
     return <LoadingScreen />;
@@ -74,9 +101,17 @@ const Home = ({ name }: HomeProps) => {
       </h1>
       <button
         className={styles.startBtn}
-        onClick={() => setShowChooseRoutineModal(true)}
+        onClick={() => {
+          if (localStorage.getItem("activeWorkout")) {
+            navigate("/workout");
+          } else {
+            setShowChooseRoutineModal(true);
+          }
+        }}
       >
-        {t("home.start")}
+        {localStorage.getItem("activeWorkout")
+          ? t("home.resume")
+          : t("home.start")}
       </button>
       {showChooseRoutineModal && (
         <ChooseRoutineModal
@@ -130,6 +165,16 @@ const Home = ({ name }: HomeProps) => {
                           <Pencil size={15} />
                           {t("common.edit")}
                         </button>
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShowDeleteWorkoutModal(true);
+                            setShowOptions(false);
+                          }}
+                        >
+                          <Trash2 size={15} />
+                          {t("common.delete")}
+                        </button>
                       </div>
                     ) : (
                       <button
@@ -171,6 +216,18 @@ const Home = ({ name }: HomeProps) => {
           </button>
         )}
       </div>
+      {showDeleteWorkoutModal && (
+        <ExecuteModal
+          text={t("modal.delete.workout")}
+          btnText={t("common.delete")}
+          onClose={() => {
+            setChosenWorkoutId("");
+            setShowDeleteWorkoutModal(false);
+          }}
+          onConfirm={handleDeleteWorkout}
+        />
+      )}
+      <InfoModal state={state} />
     </div>
   );
 };

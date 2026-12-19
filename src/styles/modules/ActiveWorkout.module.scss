@@ -33,10 +33,18 @@ body {
     align-self: flex-end;
   }
 
-  div {
+  .controls {
     width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .titleContainer {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
     align-items: center;
     justify-items: center;
   }
@@ -69,6 +77,18 @@ body {
   margin-bottom: 4px;
   text-align: center;
   margin-top: 5px;
+  grid-column: 2;
+}
+
+.discardBtn {
+  grid-column: 3;
+  background: none;
+  width: 44px;
+  height: 44px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .stopwatch {

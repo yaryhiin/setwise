@@ -5,6 +5,7 @@ import {
   Trash2,
   History,
   Search,
+  LockKeyhole,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -12,6 +13,8 @@ import styles from "../styles/modules/Exercises.module.scss";
 
 import type { ExerciseCategory, ExerciseDB } from "../types/exercise";
 import type { PreferredWeightUnit } from "../types/profile";
+import type { Workout } from "../types/workout";
+import type { RunResult } from "../hooks/useAsyncAction";
 
 import LoadingScreen from "../components/LoadingScreen";
 import ManageExerciseModal from "../components/modals/ManageExerciseModal";
@@ -43,7 +46,9 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
   const [exercises, setExercises] = useState<ExerciseDB[] | null>(
     getPersistedJSON(EXERCISES_KEY, null),
   );
-
+  const activeWorkout = JSON.parse(
+    localStorage.getItem("activeWorkout") ?? "",
+  ) as Workout;
   const [chosenExercise, setChosenExercise] = useState<ExerciseDB | null>(
     exercises?.[0] ?? null,
   );
@@ -110,7 +115,20 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
     return result;
   }
 
-  async function handleUpdateExercise(name: string, category: string) {
+  async function handleUpdateExercise(
+    name: string,
+    category: string,
+  ): Promise<RunResult> {
+    if (
+      activeWorkout &&
+      chosenExercise &&
+      activeWorkout.exercises.some((ex) => ex.exercise_id === chosenExercise.id)
+    ) {
+      return {
+        success: false,
+        error: "Exercise is used in active workout",
+      };
+    }
     const result = await run("saving", async () => {
       if (!chosenExercise) return;
       const updatedExercise = await updateExercise(
@@ -131,6 +149,13 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
   }
 
   async function handleDeleteExercise(exercise: ExerciseDB) {
+    if (
+      activeWorkout &&
+      chosenExercise &&
+      activeWorkout.exercises.some((ex) => ex.exercise_id === chosenExercise.id)
+    ) {
+      return;
+    }
     await run("deleting", async () => {
       const deletedExercise = await deleteExercise(exercise.id);
       if (deletedExercise)
@@ -177,58 +202,78 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
         {filteredExercises && filteredExercises.length > 0 ? (
           filteredExercises.map((exercise) => (
             <div key={exercise.id} className={styles.exerciseElement}>
-              <div className={styles.exerciseElementTop}>
-                <div className={styles.exerciseElementHeader}>
-                  <h3>{exercise.name}</h3>
-                  <div className="exerciseMenuWrapper">
-                    {showOptions && chosenExercise?.id === exercise.id ? (
-                      <div ref={menuRef} className="exerciseMenu">
-                        <button
-                          className={styles.editExerciseBtn}
-                          onClick={() => {
-                            setShowEditModal(true);
-                            setShowOptions(false);
-                          }}
-                        >
-                          <Pencil size={15} />
-                          {t("common.edit")}
-                        </button>
-                        <button
-                          className={styles.deleteExerciseBtn}
-                          onClick={() => {
-                            setShowMessageModal(true);
-                            setShowOptions(false);
-                          }}
-                        >
-                          <Trash2 size={15} />
-                          {t("common.delete")}
-                        </button>
-                        <button
-                          className={styles.exerciseHistoryBtn}
-                          onClick={() => {
-                            setShowExerciseInfoModal(true);
-                            setShowOptions(false);
-                          }}
-                        >
-                          <History size={15} />
-                          {t("common.history")}
-                        </button>
-                      </div>
-                    ) : (
+              <div className={styles.exerciseElementHeader}>
+                <h3>{exercise.name}</h3>
+                <div className="exerciseMenuWrapper">
+                  {showOptions && chosenExercise?.id === exercise.id ? (
+                    <div ref={menuRef} className="exerciseMenu">
                       <button
-                        className="accessBtn"
+                        className={styles.editExerciseBtn}
                         onClick={() => {
-                          setShowOptions(true);
-                          setChosenExercise(exercise);
+                          setShowEditModal(true);
+                          setShowOptions(false);
                         }}
-                        aria-label="Exercise options"
+                        disabled={
+                          activeWorkout &&
+                          activeWorkout.exercises.some(
+                            (ex) => ex.exercise_id === exercise.id,
+                          )
+                        }
                       >
-                        <EllipsisVertical size={20} />
+                        <Pencil size={15} />
+                        {t("common.edit")}
                       </button>
-                    )}
-                  </div>
+                      <button
+                        className={styles.deleteExerciseBtn}
+                        onClick={() => {
+                          setShowMessageModal(true);
+                          setShowOptions(false);
+                        }}
+                        disabled={
+                          activeWorkout &&
+                          activeWorkout.exercises.some(
+                            (ex) => ex.exercise_id === exercise.id,
+                          )
+                        }
+                      >
+                        <Trash2 size={15} />
+                        {t("common.delete")}
+                      </button>
+                      <button
+                        className={styles.exerciseHistoryBtn}
+                        onClick={() => {
+                          setShowExerciseInfoModal(true);
+                          setShowOptions(false);
+                        }}
+                      >
+                        <History size={15} />
+                        {t("common.history")}
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      className="accessBtn"
+                      onClick={() => {
+                        setShowOptions(true);
+                        setChosenExercise(exercise);
+                      }}
+                      aria-label="Exercise options"
+                    >
+                      <EllipsisVertical size={20} />
+                    </button>
+                  )}
                 </div>
+              </div>
+              <div className={styles.exerciseElementFooter}>
                 <p>{t(`categories.${exercise.category.toLowerCase()}`)}</p>
+                {activeWorkout &&
+                  activeWorkout.exercises.some(
+                    (ex) => ex.exercise_id === exercise.id,
+                  ) && (
+                    <span>
+                      {t("exercises.locked")} <LockKeyhole size={20} />
+                    </span>
+                  )}
               </div>
             </div>
           ))

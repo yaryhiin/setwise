@@ -15,14 +15,17 @@
   flex-direction: column;
 }
 
+.stickyHeader {
+  top: 0;
+  z-index: 1000;
+  position: sticky;
+}
+
 .header {
   background-color: var(--bg-secondary);
   display: flex;
   flex-direction: row;
   padding: 20px;
-  top: 0;
-  z-index: 1000;
-  position: sticky;
 }
 
 .container {

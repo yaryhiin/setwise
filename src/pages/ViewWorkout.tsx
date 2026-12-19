@@ -111,7 +111,7 @@ const ViewWorkout = () => {
     <div className={styles.workoutContainer}>
       <div className={`${styles.header} ${styles.viewHeader}`}>
         <h3 className={styles.title}>{workout?.name}</h3>
-        <div>
+        <div className={styles.controls}>
           <button
             className={styles.editBtn}
             onClick={() => navigate(`/history/${workoutId}/edit`)}

@@ -114,7 +114,8 @@
     "title": "Exercises",
     "description": "Manage your exercises",
     "emptyState": "No exercises yet \n Create your first exercise",
-    "create": "+ Create Exercise"
+    "create": "+ Create Exercise",
+    "locked": "Used in your active workout."
   },
   "history": {
     "title": "Workouts history",
@@ -147,6 +148,7 @@
       "night": "Good night"
     },
     "start": "Start Workout",
+    "resume": "Resume Workout",
     "recent": "Recent workouts",
     "emptyState": {
       "title": "No recent workouts.",
@@ -519,5 +521,10 @@
     "text": "Your routine is ready to share. You can manage it anytime under Shared routines.",
     "link": "Sharing link",
     "copied": "Link copied!"
+  },
+  "activeWorkoutBanner": {
+    "title": "Workout in progress",
+    "resume": "Resume",
+    "completed": "exercises completed"
   }
 }
