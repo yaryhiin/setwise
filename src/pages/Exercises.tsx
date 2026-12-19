@@ -46,9 +46,7 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
   const [exercises, setExercises] = useState<ExerciseDB[] | null>(
     getPersistedJSON(EXERCISES_KEY, null),
   );
-  const activeWorkout = JSON.parse(
-    localStorage.getItem("activeWorkout") ?? "",
-  ) as Workout;
+  const activeWorkout = getPersistedJSON<Workout | null>("activeWorkout", null);
   const [chosenExercise, setChosenExercise] = useState<ExerciseDB | null>(
     exercises?.[0] ?? null,
   );
@@ -213,12 +211,9 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
                           setShowEditModal(true);
                           setShowOptions(false);
                         }}
-                        disabled={
-                          activeWorkout &&
-                          activeWorkout.exercises.some(
-                            (ex) => ex.exercise_id === exercise.id,
-                          )
-                        }
+                        disabled={activeWorkout?.exercises.some(
+                          (ex) => ex.exercise_id === exercise.id,
+                        )}
                       >
                         <Pencil size={15} />
                         {t("common.edit")}
@@ -229,12 +224,9 @@ const Exercises = ({ preferredUnit }: ExercisesProps) => {
                           setShowMessageModal(true);
                           setShowOptions(false);
                         }}
-                        disabled={
-                          activeWorkout &&
-                          activeWorkout.exercises.some(
-                            (ex) => ex.exercise_id === exercise.id,
-                          )
-                        }
+                        disabled={activeWorkout?.exercises.some(
+                          (ex) => ex.exercise_id === exercise.id,
+                        )}
                       >
                         <Trash2 size={15} />
                         {t("common.delete")}

@@ -174,16 +174,16 @@ const ChangeWorkout = () => {
   async function handleDelete() {
     const { success } = await run("deleting", async () => {
       await deleteWorkout(String(workoutId));
-      setShowModal(false);
     });
     if (success) {
       setTimeout(() => {
-        navigate("/");
+        setShowModal(false);
         localStorage.removeItem(CHANGE_WORKOUT_KEY);
         localStorage.removeItem(WORKOUT_SELECTED_EXERCISE_KEY);
         localStorage.removeItem(WORKOUT_SELECTED_SET_KEY);
         localStorage.removeItem(WORKOUT_REST_START_KEY);
         localStorage.removeItem(PREFERRED_UNIT_KEY);
+        navigate("/");
       }, 1000);
     }
   }

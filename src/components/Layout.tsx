@@ -106,9 +106,7 @@ export default function Layout({
   return (
     <div className="appShell">
       <div className="stickyHeader">
-        {localStorage.getItem(ACTIVE_WORKOUT_KEY) && !isActiveWorkout && (
-          <ActiveWorkoutBanner />
-        )}
+        {!isActiveWorkout && <ActiveWorkoutBanner />}
         {!isActiveWorkout && (
           <Header
             toggleTheme={toggleTheme}

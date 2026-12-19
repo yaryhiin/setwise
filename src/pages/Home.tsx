@@ -74,12 +74,12 @@ const Home = ({ name }: HomeProps) => {
 
     const { success } = await run("deleting", async () => {
       await deleteWorkout(chosenWorkoutId);
-      setShowDeleteWorkoutModal(false);
-      setChosenWorkoutId("");
     });
 
     if (success) {
       await loadWorkouts();
+      setShowDeleteWorkoutModal(false);
+      setChosenWorkoutId("");
     }
   }
 

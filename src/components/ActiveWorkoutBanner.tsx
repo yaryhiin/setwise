@@ -7,18 +7,17 @@ import styles from "../styles/modules/ActiveWorkoutBanner.module.scss";
 
 import type { Workout } from "../types/workout";
 import { formatTime, calculatePassedSeconds } from "../utils/utils";
+import { getPersistedJSON } from "../utils/storage";
 
 const ActiveWorkoutBanner = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const workoutData = JSON.parse(
-    localStorage.getItem("activeWorkout") ?? "",
-  ) as Workout;
+  const workoutData = getPersistedJSON<Workout | null>("activeWorkout", null);
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
-    if (!workoutData.started_at) return;
+    if (!workoutData?.started_at) return;
 
     const interval = setInterval(() => {
       const timePassed = calculatePassedSeconds(workoutData.started_at);
@@ -26,7 +25,9 @@ const ActiveWorkoutBanner = () => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [workoutData.started_at]);
+  }, [workoutData?.started_at]);
+
+  if (!workoutData) return null;
 
   return (
     <div

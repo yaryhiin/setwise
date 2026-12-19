@@ -7,6 +7,7 @@ import styles from "../styles/modules/Routines.module.scss";
 
 import type { RoutineDB } from "../types/routine";
 import type { SharedRoutineDB } from "../types/shared-routine";
+import type { Workout } from "../types/workout";
 
 import ExecuteModal from "../components/modals/ExecuteModal";
 import InfoModal from "../components/modals/InfoModal";
@@ -44,7 +45,7 @@ const Routines = () => {
   const [showSharedRoutineList, setShowSharedRoutineList] = useState(false);
   const [loading, setLoading] = useState(true);
   const [copiedId, setCopiedId] = useState("");
-
+  const activeWorkout = getPersistedJSON<Workout | null>("activeWorkout", null);
   const [sharedRoutineId, setSharedRoutineId] = useState("");
   const [showMessageModal, setShowMessageModal] = useState(false);
   const [showDeleteSharedRoutineModal, setShowDeleteSharedRoutineModal] =
@@ -348,6 +349,7 @@ const Routines = () => {
                 <button
                   className={styles.startRoutineBtn}
                   onClick={() => navigate(`/workout/routine/${routine.id}`)}
+                  disabled={activeWorkout !== null}
                 >
                   {t("common.start")}
                 </button>

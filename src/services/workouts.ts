@@ -159,10 +159,7 @@ export async function deleteWorkout(workoutId: string) {
     .eq("id", workoutId)
     .eq("user_id", userId);
 
-  if (error) {
-    console.error(`Error deleting data from workouts:`, error.message);
-    return false;
-  }
+  if (error) throw error;
 
   return true;
 }

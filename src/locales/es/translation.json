@@ -115,7 +115,8 @@
     "title": "Ejercicios",
     "description": "Gestiona tus ejercicios",
     "emptyState": "Aún no tienes ejercicios \n Crea tu primer ejercicio",
-    "create": "+ Crear ejercicio"
+    "create": "+ Crear ejercicio",
+    "locked": "En uso en tu entrenamiento actual."
   },
   "history": {
     "title": "Historial de entrenamientos",
@@ -520,5 +521,10 @@
     "text": "Tu rutina está lista para compartir. Puedes gestionarla en cualquier momento desde la sección Rutinas compartidas.",
     "link": "Enlace para compartir",
     "copied": "¡Enlace copiado!"
+  },
+  "activeWorkoutBanner": {
+    "title": "Entrenamiento en curso",
+    "resume": "Continuar",
+    "completed": "ejercicios completados"
   }
 }
